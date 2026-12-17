@@ -336,7 +336,7 @@ footer{text-align:center;padding:32px 16px 48px;color:var(--soft);font-size:14px
    <input class="inp" id="eN" placeholder="項目，例如：人和館午餐" aria-label="項目" required>
    <div class="two"><input class="inp" id="eA" inputmode="decimal" placeholder="金額 ¥" aria-label="金額（人民幣）" required><select class="inp" id="eD" aria-label="日期"></select></div>
    <label class="muted" for="eP">誰付的</label><select class="inp" id="eP"></select>
-   <div><span class="muted">誰要分（點一下取消）</span><div class="chips" id="eS" style="margin-top:6px"></div></div>
+   <div><span class="muted">誰要分（點選要分的人）</span><div class="chips" id="eS" style="margin-top:6px"></div></div>
    <button class="btn">記下來</button>
   </form>
  </div>
@@ -675,7 +675,7 @@ fromC();rtNote();
 const COL=['#F2A497','#F6D27A','#A8D3E6','#B9DAA5','#F9C8BF','#D4ECF5'];
 const DEF_MEM=['Jimmy','仕萱','Sofar','Jessica','Cynthia','Sunday'];
 let mem=load('members',DEF_MEM).map((m,i)=>/^旅伴\d$/.test(m)?DEF_MEM[i]:m),exp=load('exp',[]);
-const pick=new Set(mem.map((_,i)=>i));
+const pick=new Set();
 const DATES=['12/31','1/1','1/2','1/3','其他'];
 function rMem(){
  $('#mem').innerHTML=mem.map((m,i)=>`<input class="inp" data-m="${i}" value="${esc(m)}" aria-label="旅伴 ${i+1} 的名字" style="background:${COL[i]}">`).join('');
@@ -684,15 +684,16 @@ function rForm(){
  const pv=$('#eP').value;
  $('#eP').innerHTML=mem.map((m,i)=>`<option value="${i}">${esc(m)}</option>`).join('');
  if(pv)$('#eP').value=pv;
- $('#eS').innerHTML=mem.map((m,i)=>`<button type="button" class="chip ${pick.has(i)?'on':''}" data-s="${i}" aria-pressed="${pick.has(i)}">${esc(m)}</button>`).join('');
+ const allOn=pick.size===mem.length;$('#eS').innerHTML=`<button type="button" class="chip ${allOn?'on':''}" data-s="all" aria-pressed="${allOn}">全部的人</button>`+mem.map((m,i)=>`<button type="button" class="chip ${pick.has(i)?'on':''}" data-s="${i}" aria-pressed="${pick.has(i)}">${esc(m)}</button>`).join('');
 }
 $('#eD').innerHTML=DATES.map(d=>`<option>${d}</option>`).join('');
 $('#eD').value=DATES.includes(todayKey)?todayKey:'12/31';
 $('#mem').addEventListener('input',e=>{const i=e.target.dataset.m;if(i==null)return;mem[i]=e.target.value.trim()||('旅伴'+(+i+1));save('members',mem);rForm();rStats();rList()});
-$('#eS').addEventListener('click',e=>{const i=e.target.dataset.s;if(i==null)return;pick.has(+i)?pick.delete(+i):pick.add(+i);if(!pick.size)pick.add(+i);rForm()});
+$('#eS').addEventListener('click',e=>{const i=e.target.dataset.s;if(i==null)return;if(i==='all'){if(pick.size===mem.length)pick.clear();else mem.forEach((_,j)=>pick.add(j))}else pick.has(+i)?pick.delete(+i):pick.add(+i);rForm()});
 $('#ef').addEventListener('submit',e=>{e.preventDefault();const a=num($('#eA').value);if(!(a>0)){$('#eA').focus();return}
+ if(!pick.size){toast('請點選要分這筆的人');return}
  exp.push({id:Date.now(),n:$('#eN').value.trim(),a:Math.round(a*100)/100,p:+$('#eP').value,s:[...pick].sort(),d:$('#eD').value,at:new Date().toISOString()});
- save('exp',exp);$('#eN').value='';$('#eA').value='';rStats();rList();toast('記好了')});
+ save('exp',exp);$('#eN').value='';$('#eA').value='';pick.clear();rForm();rStats();rList();toast('記好了')});
 function balances(){const b=mem.map(()=>0),paid=mem.map(()=>0);for(const x of exp){const sh=x.a/x.s.length;paid[x.p]+=x.a;b[x.p]+=x.a;for(const i of x.s)b[i]-=sh}return{b,paid}}
 function settle(b){const c=b.map((v,i)=>({i,v:Math.round(v*100)/100})),out=[];const pos=c.filter(x=>x.v>0.009).sort((a,b)=>b.v-a.v),neg=c.filter(x=>x.v<-0.009).sort((a,b)=>a.v-b.v);let p=0,n=0;while(p<pos.length&&n<neg.length){const m=Math.min(pos[p].v,-neg[n].v);out.push([neg[n].i,pos[p].i,m]);pos[p].v-=m;neg[n].v+=m;if(pos[p].v<0.01)p++;if(neg[n].v>-0.01)n++}return out}
 const Y=v=>'¥'+fmt(v,2),NT=v=>'NT$'+fmt(v*rate,0);
