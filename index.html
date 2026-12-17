@@ -130,8 +130,13 @@ body.lock{overflow:hidden}
 .pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:translateY(14px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
 /* todo */
-.tdgrp{margin-bottom:18px}
-.tdgrp h3{margin-bottom:8px;font-size:18px}
+.tdgrp{border-bottom:2px dotted #d9d2cc;padding:4px 0}.tdgrp:last-child{border-bottom:0}
+.tdgrp summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font-size:18px;list-style:none}
+.tdgrp summary::-webkit-details-marker{display:none}
+.tdgrp summary::before{content:"";width:9px;height:9px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(-45deg);transition:transform .2s;margin:0 6px 0 2px}
+.tdgrp[open] summary::before{transform:rotate(45deg)}
+.tdgrp .cnt{margin-left:auto;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--yellow)}
+.tdgrp[data-g=fin] .cnt{background:var(--green)}
 .td{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:2px dotted #d9d2cc}
 .td:last-child{border-bottom:0}
 .td input{appearance:none;flex:none;width:28px;height:28px;border:3px solid var(--ink);border-radius:9px;background:var(--card);cursor:pointer;margin:0;display:grid;place-items:center}
@@ -589,14 +594,21 @@ const TODO=[
 ];
 let done=Object.assign(load('todo',{}),{disney:true,renhe:true,xdl:true,xuyan:true}),custom=load('custom',[]);
 function dueTxt(s){const d=new Date(s+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);const k=Math.round((d-n)/864e5);const md=(d.getMonth()+1)+'/'+d.getDate();return[k<0?`${md} 起可訂`:k===0?'今天可訂':`${md}・還有 ${k} 天`,k<=0]}
+let tdOpen=load('tdopen',{});
 function rTodo(){
  const all=[...TODO,['我加的',custom.map(c=>[c.id,c.t,'','',1])]];
- let n=0,c=0;
- $('#tdl').innerHTML=all.filter(g=>g[1].length).map(([h,l])=>`<div class="tdgrp"><h3>${h}</h3>${l.map(([id,t,s,due,mine])=>{n++;const on=!!done[id];if(on)c++;const dd=due&&!on?dueTxt(due):null;
-  return `<label class="td ${on?'done':''}"><input type="checkbox" data-id="${esc(id)}" ${on?'checked':''}><span class="tx">${esc(t)}${s?`<small>${esc(s)}</small>`:''}${dd?`<span class="due ${dd[1]?'late':''}">${dd[0]}</span>`:''}</span>${mine?`<button class="del" type="button" data-del="${esc(id)}" aria-label="刪除">×</button>`:''}</label>`}).join('')}</div>`).join('');
+ let n=0,c=0;const fin=[];
+ const row=([id,t,s,due,mine])=>{const on=!!done[id];const dd=due&&!on?dueTxt(due):null;
+  return `<label class="td ${on?'done':''}"><input type="checkbox" data-id="${esc(id)}" ${on?'checked':''}><span class="tx">${esc(t)}${s&&!on?`<small>${esc(s)}</small>`:''}${dd?`<span class="due ${dd[1]?'late':''}">${dd[0]}</span>`:''}</span>${mine?`<button class="del" type="button" data-del="${esc(id)}" aria-label="刪除">×</button>`:''}</label>`};
+ const grp=(key,h,body,left,def)=>{const op=tdOpen[key]??def;return `<details class="tdgrp" data-g="${key}" ${op?'open':''}><summary><span>${h}</span><span class="cnt">${left}</span></summary>${body}</details>`};
+ let html=all.map(([h,l],gi)=>{const todo=l.filter(x=>{n++;if(done[x[0]]){c++;fin.push(x);return false}return true});
+  return todo.length?grp('g'+gi,h,todo.map(row).join(''),`還有 ${todo.length} 項`,gi===0):''}).join('');
+ if(fin.length)html+=grp('fin','已完成',fin.map(row).join(''),`${fin.length} 項`,false);
+ $('#tdl').innerHTML=html||'<p class="muted">全部完成了！</p>';
  $('#tdc').textContent=`完成 ${c} / ${n} 項`;$('#tdp').style.width=(n?c/n*100:0)+'%';
 }
-$('#tdl').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;save('todo',done);rTodo()});
+$('#tdl').addEventListener('toggle',e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;tdOpen[g]=e.target.open;save('tdopen',tdOpen)},true);
+$('#tdl').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;save('todo',done);rTodo();if(e.target.checked)toast('已收進「已完成」',()=>{done[id]=false;save('todo',done);rTodo()})});
 $('#tdl').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;e.preventDefault();const i=custom.findIndex(c=>c.id===id),it=custom[i];custom.splice(i,1);save('custom',custom);rTodo();toast('已刪除待辦',()=>{custom.splice(i,0,it);save('custom',custom);rTodo()})});
 $('#tdf').addEventListener('submit',e=>{e.preventDefault();const v=$('#tdi').value.trim();if(!v)return;custom.push({id:'c'+Date.now(),t:v});save('custom',custom);$('#tdi').value='';rTodo()});
 rTodo();
