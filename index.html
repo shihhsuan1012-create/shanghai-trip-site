@@ -334,7 +334,7 @@ footer{text-align:center;padding:32px 16px 48px;color:var(--soft);font-size:14px
   <form class="ef" id="ef">
    <h3 style="margin-top:12px">記一筆</h3>
    <input class="inp" id="eN" placeholder="項目，例如：人和館午餐" aria-label="項目" required>
-   <div class="two"><input class="inp" id="eA" inputmode="decimal" placeholder="金額 ¥" aria-label="金額（人民幣）" required><select class="inp" id="eD" aria-label="日期"></select></div>
+   <input class="inp" id="eA" inputmode="decimal" placeholder="金額 ¥" aria-label="金額（人民幣）" required>
    <label class="muted" for="eP">誰付的</label><select class="inp" id="eP"></select>
    <div><span class="muted">誰要分（點選要分的人）</span><div class="chips" id="eS" style="margin-top:6px"></div></div>
    <button class="btn">記下來</button>
@@ -686,13 +686,11 @@ function rForm(){
  if(pv)$('#eP').value=pv;
  const allOn=pick.size===mem.length;$('#eS').innerHTML=`<button type="button" class="chip ${allOn?'on':''}" data-s="all" aria-pressed="${allOn}">全部的人</button>`+mem.map((m,i)=>`<button type="button" class="chip ${pick.has(i)?'on':''}" data-s="${i}" aria-pressed="${pick.has(i)}">${esc(m)}</button>`).join('');
 }
-$('#eD').innerHTML=DATES.map(d=>`<option>${d}</option>`).join('');
-$('#eD').value=DATES.includes(todayKey)?todayKey:'12/31';
 $('#mem').addEventListener('input',e=>{const i=e.target.dataset.m;if(i==null)return;mem[i]=e.target.value.trim()||('旅伴'+(+i+1));save('members',mem);rForm();rStats();rList()});
 $('#eS').addEventListener('click',e=>{const i=e.target.dataset.s;if(i==null)return;if(i==='all'){if(pick.size===mem.length)pick.clear();else mem.forEach((_,j)=>pick.add(j))}else pick.has(+i)?pick.delete(+i):pick.add(+i);rForm()});
 $('#ef').addEventListener('submit',e=>{e.preventDefault();const a=num($('#eA').value);if(!(a>0)){$('#eA').focus();return}
  if(!pick.size){toast('請點選要分這筆的人');return}
- exp.push({id:Date.now(),n:$('#eN').value.trim(),a:Math.round(a*100)/100,p:+$('#eP').value,s:[...pick].sort(),d:$('#eD').value,at:new Date().toISOString()});
+ exp.push({id:Date.now(),n:$('#eN').value.trim(),a:Math.round(a*100)/100,p:+$('#eP').value,s:[...pick].sort(),at:new Date().toISOString()});
  save('exp',exp);$('#eN').value='';$('#eA').value='';pick.clear();rForm();rStats();rList();toast('記好了')});
 function balances(){const b=mem.map(()=>0),paid=mem.map(()=>0);for(const x of exp){const sh=x.a/x.s.length;paid[x.p]+=x.a;b[x.p]+=x.a;for(const i of x.s)b[i]-=sh}return{b,paid}}
 function settle(b){const c=b.map((v,i)=>({i,v:Math.round(v*100)/100})),out=[];const pos=c.filter(x=>x.v>0.009).sort((a,b)=>b.v-a.v),neg=c.filter(x=>x.v<-0.009).sort((a,b)=>a.v-b.v);let p=0,n=0;while(p<pos.length&&n<neg.length){const m=Math.min(pos[p].v,-neg[n].v);out.push([neg[n].i,pos[p].i,m]);pos[p].v-=m;neg[n].v+=m;if(pos[p].v<0.01)p++;if(neg[n].v>-0.01)n++}return out}
@@ -705,7 +703,7 @@ function rStats(){
  $('#stt').innerHTML=st.length?st.map(([f,t,a])=>`<li><span>${esc(mem[f])} → ${esc(mem[t])}</span><span class="a">${Y(a)}<small>${NT(a)}</small></span></li>`).join(''):'<li class="muted">目前大家都打平，不用互相轉帳</li>';
 }
 function rList(){
- $('#exl').innerHTML=exp.length?exp.slice().reverse().map(x=>`<li><span class="dot" style="background:${COL[x.p]}">${esc((mem[x.p]||'?').slice(0,1))}</span><span>${esc(x.n||'未命名')}<br><small class="muted">${esc(x.d)}・${esc(mem[x.p])}付・${x.s.length===mem.length?'全員分':x.s.map(i=>esc(mem[i])).join('、')+' 分'}</small></span><span class="a">${Y(x.a)}<small>${NT(x.a)}</small></span><button class="del" type="button" data-x="${x.id}" aria-label="刪除這筆">×</button></li>`).join(''):'<li class="muted">還沒有記帳。上面記第一筆吧，例如迪士尼的晚餐。</li>';
+ $('#exl').innerHTML=exp.length?exp.slice().reverse().map(x=>`<li><span class="dot" style="background:${COL[x.p]}">${esc((mem[x.p]||'?').slice(0,1))}</span><span>${esc(x.n||'未命名')}<br><small class="muted">${x.d?esc(x.d)+'・':''}${esc(mem[x.p])}付・${x.s.length===mem.length?'全員分':x.s.map(i=>esc(mem[i])).join('、')+' 分'}</small></span><span class="a">${Y(x.a)}<small>${NT(x.a)}</small></span><button class="del" type="button" data-x="${x.id}" aria-label="刪除這筆">×</button></li>`).join(''):'<li class="muted">還沒有記帳。上面記第一筆吧，例如迪士尼的晚餐。</li>';
 }
 $('#exl').addEventListener('click',e=>{const id=e.target.dataset.x;if(!id)return;const i=exp.findIndex(x=>x.id==id),it=exp[i];exp.splice(i,1);save('exp',exp);rStats();rList();toast('已刪除一筆',()=>{exp.splice(i,0,it);save('exp',exp);rStats();rList()})});
 $('#cp').addEventListener('click',async()=>{const {b}=balances(),st=settle(b),tot=exp.reduce((s,x)=>s+x.a,0);
