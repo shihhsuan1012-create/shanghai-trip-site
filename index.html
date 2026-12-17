@@ -100,6 +100,33 @@ details.alt ul{margin:8px 0 0;padding-left:20px;font-size:15px}
 .shop{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:12px}
 .shop h4{margin:0 0 4px;font-weight:400;font-size:16px}
 .shop dl{margin:0;font-size:14px}.shop dt{margin-top:6px}.shop dd{margin:0;color:var(--soft)}
+.rbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rbtn{border:2px solid var(--ink);border-radius:12px;background:var(--yellow);padding:6px 12px;min-height:40px;cursor:pointer;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.rbtn:active{transform:translate(2px,2px);box-shadow:none}
+.rlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rlist .rbtn{background:var(--card)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(62,58,57,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sbox{position:relative;background:var(--bg);border:var(--line);border-bottom:0;border-radius:26px 26px 0 0;width:100%;max-width:640px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet{align-items:center}.sbox{border-bottom:var(--line);border-radius:26px}}
+body.lock{overflow:hidden}
+.sclose{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:var(--line);border-radius:50%;background:var(--card);font-size:24px;line-height:1;cursor:pointer;margin:0 0 -44px}
+.rhead{border:var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.rart{display:block;width:100%;height:90px}
+.rse{display:grid;grid-template-columns:1fr 1fr;border-top:var(--line);font-size:14px}
+.rse span{padding:8px 12px}.rse span+span{border-left:2px dashed var(--ink);text-align:right}
+.rse b{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.how{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:15px;margin:12px 0}
+.how b{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-bottom:6px}
+.legend span{display:flex;align-items:center;gap:4px}.legend svg{width:20px;height:20px}.lg{width:18px;height:18px;border:2px solid var(--ink);border-radius:50%;background:var(--coral)}
+.sta{list-style:none;margin:0;padding:0;position:relative}
+.sta::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:6px;background:var(--rc);border:2px solid var(--ink);border-radius:6px}
+.sta li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:8px 0;position:relative}
+.sn{width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;position:relative}
+.sn svg{width:24px;height:24px}
+.stn{font-size:17px;padding-top:2px}.stn small{display:inline-block;min-width:22px;text-align:center;border:2px solid var(--ink);border-radius:999px;font-size:12px;background:#fff;margin-right:2px}
+.sta .nt{font-size:14px;color:var(--soft)}
+.rtip{background:#FFF4D6;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:15px;margin-top:12px}
 .pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:translateY(14px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
 /* todo */
@@ -189,6 +216,10 @@ footer{text-align:center;padding:32px 16px 48px;color:var(--soft);font-size:14px
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
   <symbol id="cloud" viewBox="0 0 80 36"><path d="M12 32h54a10 10 0 0 0 0-20 14 14 0 0 0-26-6 11 11 0 0 0-19 8A9 9 0 0 0 12 32z" fill="#fff" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.4 6.6 19.4l1.3-6L3.4 9.3l6-.7z" fill="#fff" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><g stroke="#3E3A39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 7 0 0 1-18 0z" fill="#fff"/><path d="M14 4l6 6M18 3l2 5" fill="none"/></g></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z" fill="#fff"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke-linecap="round"/></g></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><g stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z" fill="#fff"/><circle cx="12" cy="13" r="3.5" fill="none"/></g></symbol>
   <symbol id="spark" viewBox="-12 -12 24 24"><g stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"><path d="M0-10V-4M0 4V10M-10 0H-4M4 0H10M-7-7l3 3M4 4l3 3M7-7l-3 3M-4 4l-3 3"/></g></symbol>
  </defs>
 </svg>
@@ -327,6 +358,7 @@ footer{text-align:center;padding:32px 16px 48px;color:var(--soft);font-size:14px
 </div></section>
 </main>
 <footer>祝大家新年快樂、玩得開心 ✿</footer>
+<div class="sheet" id="sheet" hidden><div class="sbox" role="dialog" aria-modal="true" aria-labelledby="stitle"><button class="sclose" id="sclose" type="button" aria-label="關閉">×</button><div id="sbody"></div></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastB">復原</button></div>
 <script>
 {
@@ -382,21 +414,21 @@ const DAYS=[
   ['10:15','前往人和館靜安寺店','約 25～30 分鐘（連假抓寬一點）',['car2']],
   ['11:00','人和館午餐（靜安寺店）','愚園路 142-146 號 3 樓，靜安寺地鐵站 2 號出口旁。油爆蝦、蝦仁類要避開，點餐時說「有一位不吃虾」',['ok']],
   ['12:30','前往武康大樓','約 15 分鐘',['car2']],
-  ['12:50','武康大樓 → 武康路 → 安福路','下午光線好拍照',['walk']],
-  ['14:30','淮海中路由西往東逛，最後一站 TX淮海（muva.）','路很長，走累了中段叫車跳一段',['walk']],
+  ['12:50','武康大樓 → 武康路 → 安福路','下午光線好拍照',['walk'],0,['wk']],
+  ['14:30','淮海中路由西往東逛，最後一站 TX淮海（muva.）','路很長，走累了中段叫車跳一段',['walk'],0,['hh']],
   ['16:50','從 TX淮海前往豫園','約 15～20 分鐘',['car2']],
-  ['17:30','小吊梨湯晚餐（豫園店）','17:30 已訂好',['ok']],
+  ['17:30','小吊梨湯晚餐（豫園店）','17:30 已訂好；吃完逛豫園再走去外灘',['ok'],0,['yy']],
   ['19:00','城隍廟、豫園商圈夜景','元旦人潮多',['walk']],
   ['20:15','沿中山東二路走外灘，看兩岸亮燈','豫園走到外灘約 15 分鐘；燈到 23:00，看完回逸扉',['walk'],1]],
-  alt:['逛累了：淮海中路途中找咖啡廳休息，晚餐前不回飯店'],shop:1},
+  alt:['逛累了：淮海中路途中找咖啡廳休息，晚餐前不回飯店']},
  {d:'1/2',w:'六',name:'敘宴、陸家嘴、自由活動',route:'逸扉 →（女生先出發換裝）敘宴 → 陸家嘴、迪士尼旗艦店 → 自由活動',eat:'敘宴「萬國來朝」沉浸式午宴',items:[
   ['09:10','3 位女生先出發到敘宴','09:45～10:00 到店現場取號排化妝，先到先排',['car']],
-  ['09:00','3 位男生：南京東路步行街、鮮得來（福建中路店）','中午是大餐，合吃一份就好',['walk']],
+  ['09:00','3 位男生：南京東路步行街、鮮得來（福建中路店）','中午是大餐，合吃一份就好',['walk'],0,['nj']],
   ['10:20','3 位男生出發到敘宴','約 30～40 分鐘，11:20 前到',['car']],
   ['11:50','敘宴「萬國來朝」午宴','汶水路 40 號，11:50～13:50。女生 3 位加購服裝＋化妝，男生 3 位純用餐',['ok']],
   ['14:00','前往陸家嘴','約 35～45 分鐘（跨江＋連假）',['car2']],
-  ['14:45','陸家嘴、迪士尼上海旗艦店','時間有點緊，旗艦店先逛',['walk'],1],
-  ['16:00','自由活動','晚餐各自決定，推薦看下方',[]]],
+  ['14:45','陸家嘴、迪士尼上海旗艦店','時間有點緊，旗艦店先逛',['walk'],1,['ljz']],
+  ['16:00','自由活動','晚餐各自決定，推薦看下方',[],0,['bund','nb']]],
   altT:'自由活動推薦',altOpen:1,
   alt:['<b>A. 李百蟹（外灘豫園江景店）</b>：中山東二路 22 號，10:00～22:00。不能線上訂，<b>16:30 前到現場排隊</b>（陸家嘴 16:00 叫車，約 20～25 分鐘）。想坐窗邊跟服務員說，18:00 亮燈剛好看得到。蟹全宴雙人套餐有醉蝦，不吃蝦的人要換掉',
    '<b>B. 北外灘亮燈＋TOR</b>：16:00 叫車到北外灘白玉蘭廣場（約 20 分鐘），17:00～18:30 在 Playground X 或濱江等 18:00 亮燈。19:00 叫車到外灘一號，19:30 TOR（中山東一路 1 號 9 樓），人均約 ¥200～250，12/19 起在大眾點評訂',
@@ -405,7 +437,7 @@ const DAYS=[
    'Playground X 不開放：同棟頂樓 The Stage 白玉蘭觀景台，或北外灘濱江']},
  {d:'1/3',w:'日',name:'郵政博物館、蘇州河、回程',route:'逸扉退房 → 郵政博物館 → 北蘇州路 → 外白渡橋 → 外灘源 → Dugout → 外灘濱江 → 虹橋機場',eat:'Dugout 早午餐',items:[
   ['08:30','退房，行李寄放逸扉，前往天潼路','',['car']],
-  ['09:00','上海郵政博物館','週日走天潼路 395 號入口；頂樓花園拍蘇州河。連假開放待確認',[]],
+  ['09:00','上海郵政博物館','週日走天潼路 395 號入口；頂樓花園拍蘇州河。連假開放待確認',[],0,['sz']],
   ['09:45','北蘇州路河岸 → 乍浦路橋 → 蘇州河南岸','',['walk']],
   ['10:30','原划船俱樂部 → 外白渡橋南端拍照','',['walk']],
   ['10:50','洛克・外灘源 → 圓明園路 → 往福州路','Luneurs 外觀、光大銀行外灘支行、Cocina19 街景',['walk']],
@@ -418,17 +450,115 @@ const DAYS=[
   ['19:40','起飛回家','',['air']]],
   alt:['時間不夠時，先砍掉 13:00 之後的外灘散步，直接買伴手禮、回飯店']}
 ];
-const SHOP=[['武康路、安福路',[['武康大樓','1924 年紅磚船形大樓，私人住宅，從對面人行道拍'],['武康庭 Ferguson Lane','老洋房小庭院，有咖啡和餐廳'],['13 De Marzo','小熊主題咖啡，週末可能排 50 分鐘以上'],['HARMAY 話梅','美妝選品店，有香氛區'],['Anfu Market','3 樓概念百貨，適合買伴手禮'],['adidas Originals 概念店','可客製 T 恤和鞋款配件']]],
- ['淮海中路',[['光明邨大酒家','鮮肉月餅，派一個人去排就好'],['UNIQLO 全球旗艦店','淮海 755，3 層樓'],['觀夏','東方調香水、香薰'],['山下有松 Songmont','中國包款品牌大店'],['ZARA 五層大店','iapm 對面'],['Massimo Dutti 亞洲旗艦店','淮海中路 283 號'],['紅房子西菜館','百年老字號，可以喝下午茶'],['muva.（TX淮海店）','圓圓軟軟的復古包和包掛，約 ¥400～600；靠新天地那頭，建議最後一站約 16:00 去，可能要排隊']]]];
+/* ---------- 散步路線 ---------- */
+const K_ICON={must:['i-star','#F2A497','必逛'],food:['i-food','#F6D27A','美食'],shop:['i-bag','#A8D3E6','逛街'],see:['i-cam','#B9DAA5','拍照']};
+const ROUTES={
+ wk:{t:'武康路 → 安福路',w:'1/1 12:50～14:30',c:'#F2A497',a:'武康大樓（叫車下車）',b:'安福路東端（常熟路口）',d:'約 1.5 公里・慢慢逛 1.5 小時',
+  how:'在武康大樓下車，沿武康路往北走，走到底右轉安福路，一路往東逛到常熟路。',
+  s:[['武康大樓','see',1,'1924 年的紅磚船形大樓，是住宅，從對面人行道拍就好'],
+   ['武康大樓主題郵局','shop',1,'可以寄張明信片給未來的自己'],
+   ['武康庭 Ferguson Lane','see',0,'老洋房改的小庭院，有咖啡和餐廳'],
+   ['大隱書局','shop',1,'書店，逛累了可以晃一下'],
+   ['武康客廳','see',1,''],
+   ['13 DE MARZO 小熊飲品','food',1,'週末可能排 50 分鐘以上，只想拍照就外帶'],
+   ['HARMAY 話梅','shop',0,'美妝選品店，有香氛區'],
+   ['wiggle wiggle','shop',1,'韓國可愛文創雜貨'],
+   ['TEEWIN TEEWIN','shop',1,''],
+   ['Anfu Market','shop',0,'3 樓整層概念百貨，適合買伴手禮'],
+   ['adidas Originals 概念店','shop',0,'可以客製 T 恤和鞋款配件']],
+  tip:'有些店位置在武康路、安福路之間會換來換去，出發前用高德搜一下確認。'},
+ hh:{t:'淮海中路',w:'1/1 14:30～16:50',c:'#A8D3E6',a:'陝西南路站 2 號口',b:'TX淮海（黃陂南路站附近）',d:'約 2 公里・邊逛約 2 小時',
+  how:'安福路走到常熟路再往南接淮海中路（或叫車到陝西南路站 2 號口），之後沿淮海中路一路往東逛。走累了中段叫車跳一段。',
+  s:[['LOOK NOW & FLOW','shop',1,'在 LOOK NOW PARK，淮海中路起點'],
+   ['國泰電影院','see',0,'老電影院建築，傍晚亮燈很好拍'],
+   ['虹口糕團','food',0,'本地糕團，可以買幾塊分著吃'],
+   ['紅房子西菜館','food',0,'百年老字號西餐廳，可以喝下午茶'],
+   ['Songmont 山下有松','shop',1,'中國包款品牌大店'],
+   ['淮海 755','shop',0,'UNIQLO 全球旗艦店（3 層）、MUJI'],
+   ['觀夏','shop',0,'東方調香水、香薰，適合當伴手禮'],
+   ['光明邨大酒家','food',0,'鮮肉月餅，常大排隊，派一個人去排'],
+   ['大美術館 BigGallery','see',1,'藝術展覽'],
+   ['哈爾濱食品廠','food',0,'老字號西點'],
+   ['TX淮海・muva.','shop',1,'最後一站約 16:00。muva. 圓圓軟軟的復古包和包掛，約 ¥400～600，可能要排隊']],
+  tip:'16:50 從 TX淮海叫兩台車到豫園，17:30 小吊梨湯。'},
+ yy:{t:'豫園吃晚餐 → 走去外灘',w:'1/1 17:30～21:00',c:'#F6D27A',a:'小吊梨湯（豫園店）',b:'外灘',d:'豫園走到外灘約 15 分鐘',
+  how:'吃完逛豫園商城、九曲橋，再沿中山東二路往北走到外灘，看兩岸亮燈後回逸扉。',
+  s:[['小吊梨湯（豫園店）','food',1,'17:30 已訂好'],
+   ['豫園商城・九曲橋','see',1,'晚上點燈，元旦人很多，顧好隨身物品'],
+   ['南翔饅頭店','food',0,'小籠包。有蝦仁口味，不吃蝦的人點鮮肉'],
+   ['寧波湯糰店','food',0,'湯圓，飯後甜點'],
+   ['南區老大房','food',0,'老字號糕點，可以買回飯店當宵夜'],
+   ['外灘看兩岸亮燈','see',1,'燈到 23:00']],
+  tip:'晚餐吃得飽，小吃挑一兩樣分著吃就好。'},
+ nj:{t:'南京東路（男生組）',w:'1/2 09:00～10:20',c:'#F2A497',a:'人民廣場站 19 號口',b:'南京東路站・福建中路',d:'約 1.2 公里・約 1 小時',
+  how:'叫車到人民廣場站，沿南京東路步行街一路往東走。10:20 在福建中路附近叫車去敘宴。',
+  s:[['國際飯店蝴蝶酥','food',0,'經典伴手禮，常排隊'],
+   ['POP MART 旗艦店','shop',0,'800 平方公尺的大店'],
+   ['M&M\u2019s','shop',0,'二樓可以自己選巧克力豆'],
+   ['上海第一食品','food',0,'老字號，伴手禮很多'],
+   ['名創優品全球壹號店','shop',0,'各種卡通 IP 周邊'],
+   ['冠生園','food',0,'大白兔奶糖和冰淇淋'],
+   ['三麗鷗','shop',0,'有巨型 Hello Kitty，有上海限定'],
+   ['大壺春生煎・菜菜小籠','food',0,'想吃再吃，中午是大餐'],
+   ['鮮得來（福建中路店）','food',1,'排骨年糕，三個人合吃一份']],
+  tip:'很多店 10:00 才開，早上以拍照、吃早點為主，挑 3～4 家就好。'},
+ ljz:{t:'陸家嘴',w:'1/2 14:45～16:00',c:'#B9DAA5',a:'迪士尼上海旗艦店',b:'陸家嘴濱江',d:'一圈約 1.5 公里',
+  how:'下車先逛迪士尼旗艦店，再上觀景天橋拍東方明珠和三件套，最後走到濱江。',
+  s:[['迪士尼上海旗艦店','shop',1,'時間有點緊，先逛這裡'],
+   ['觀景天橋（明珠環）','see',0,'圓形天橋，拍東方明珠的好位置'],
+   ['東方明珠','see',1,'上海的代表地標'],
+   ['上海中心・環球金融中心・金茂','see',0,'三棟並排的「三件套」'],
+   ['陸家嘴濱江','see',0,'隔江看外灘萬國建築']],
+  tip:'16:00 起自由活動，下面有兩條晚上路線可以選。'},
+ bund:{t:'自由活動 A：外灘吃晚餐',w:'1/2 16:00 起',c:'#F6D27A',a:'陸家嘴叫車過江',b:'外灘',d:'過江約 20～25 分鐘',
+  how:'16:00 從陸家嘴叫車，16:30 前到李百蟹排隊。吃完沿外灘散步看亮燈。',
+  s:[['李百蟹（外灘豫園江景店）','food',1,'中山東二路 22 號。現場排，想坐窗邊跟服務員說。蟹全宴有醉蝦，不吃蝦的人要換掉'],
+   ['真老大房','food',0,'老字號糕點'],
+   ['裕蓮茶樓','food',0,'喝茶歇腳'],
+   ['外灘萬國建築','see',1,'18:00 亮燈'],
+   ['和平飯店','see',0,'綠色銅頂，大堂可以進去看看']],
+  tip:''},
+ nb:{t:'自由活動 B：北外灘亮燈＋TOR',w:'1/2 16:00 起',c:'#A8D3E6',a:'陸家嘴叫車',b:'外灘一號 TOR',d:'約 3 段車程＋散步',
+  how:'16:00 叫車到北外灘白玉蘭廣場（約 20 分鐘），等 18:00 亮燈，19:00 再叫車到外灘一號吃 TOR。',
+  s:[['白玉蘭廣場 Playground X','see',1,'5 樓等 18:00 亮燈；不開放就去頂樓觀景台'],
+   ['北外灘濱江','see',0,'拍東方明珠和外灘的鏡面角度'],
+   ['北外灘 Manner','food',0,'等亮燈前喝杯咖啡'],
+   ['外白渡橋','see',0,'鋼鐵老橋，晚上很好拍'],
+   ['TOR（外灘一號 9 樓）','food',1,'19:30，人均約 ¥200～250，12/19 起在大眾點評訂']],
+  tip:''},
+ sz:{t:'蘇州河 → 外灘散步',w:'1/3 09:00～13:00',c:'#B9DAA5',a:'上海郵政博物館（天潼路 395 號）',b:'Dugout（福州路 19-2 號）',d:'約 2.5 公里・中間有停留',
+  how:'郵政博物館看完沿北蘇州路河岸走，過乍浦路橋到南岸，經外白渡橋、外灘源，最後往福州路吃早午餐。',
+  s:[['上海郵政博物館','see',1,'百年老建築，中庭穹頂和頂樓花園很好拍；連假開放待確認'],
+   ['乍浦路橋','see',0,'拍陸家嘴三件套和東方明珠的好角度'],
+   ['外白渡橋','see',1,'上海代表性的鋼鐵老橋'],
+   ['外灘源・圓明園路','see',0,'老洋房街景'],
+   ['和平飯店','see',0,'綠色銅頂，大堂可以進去逛'],
+   ['Dugout Brunch & Bistro','food',1,'11:45 早午餐']],
+  tip:''}
+};
+const sheet=$('#sheet'),sbody=$('#sbody');let lastFocus;
+function routeArt(r){return `<svg class="rart" viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"><rect width="340" height="90" fill="${r.c}"/><path d="M0 70Q60 55 120 66T240 60T340 64V90H0Z" fill="#fff" opacity=".55"/><path d="M34 48C90 10 120 78 170 44S240 16 270 44" fill="none" stroke="#3E3A39" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g stroke="#3E3A39" stroke-width="3"><circle cx="34" cy="48" r="11" fill="#fff"/><path d="M270 56V22" /><path d="M270 22h22l-6 7 6 7h-22" fill="#fff" stroke-linejoin="round"/></g><circle cx="34" cy="48" r="4" fill="#3E3A39"/></svg>`}
+function openRoute(id){const r=ROUTES[id];if(!r)return;lastFocus=document.activeElement;
+ const cnt={};r.s.forEach(x=>{cnt[x[1]]=(cnt[x[1]]||0)+1});const nm=r.s.filter(x=>x[2]).length;
+ sbody.innerHTML=`<div class="rhead">${routeArt(r)}<div class="rse"><span><b>起點</b>${r.a}</span><span><b>終點</b>${r.b}</span></div></div>
+ <p class="muted" style="margin:12px 0 2px">${r.w}・${r.d}</p><h3 id="stitle" style="font-size:24px">${r.t}</h3>
+ <p class="how"><b>怎麼走</b>${r.how}</p>
+ <div class="legend"><span><i class="lg"></i>必逛 ${nm}</span>${Object.entries(K_ICON).filter(([k])=>k!=='must'&&cnt[k]).map(([k,[ic,c,l]])=>`<span><svg><use href="#${ic}"/></svg>${l} ${cnt[k]}</span>`).join('')}</div>
+ <ol class="sta" style="--rc:${r.c}">${r.s.map(([n,k,m,note],i)=>{const [ic,c]=K_ICON[k];return `<li><span class="sn" style="background:${m?'#F2A497':'#fff'}"><svg><use href="#${ic}"/></svg></span><div><div class="stn"><small>${i+1}</small> ${n}${m?' <span class="badge">必逛</span>':''}</div>${note?`<div class="nt">${note}</div>`:''}</div></li>`}).join('')}</ol>
+ ${r.tip?`<p class="rtip">${r.tip}</p>`:''}`;
+ sheet.hidden=false;document.body.classList.add('lock');sbody.scrollTop=0;$('#sclose').focus()}
+function closeRoute(){sheet.hidden=true;document.body.classList.remove('lock');if(lastFocus)lastFocus.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){openRoute(b.dataset.r);return}if(e.target===sheet||e.target.closest('#sclose'))closeRoute()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeRoute()});
+
 const tabs=$('#tabs'),day=$('#day');
 tabs.innerHTML=DAYS.map((d,i)=>`<button class="tab" role="tab" id="tab${i}" aria-controls="day" data-i="${i}"><b>${d.d}</b><small>Day ${i+1}・${d.w}</small></button>`).join('');
 function showDay(i,anim){
  const d=DAYS[i];
  tabs.querySelectorAll('.tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
  day.setAttribute('aria-labelledby','tab'+i);
- day.innerHTML=`<div class="dayhd"><span class="dno">Day ${i+1}・${d.d}（${d.w}）</span><h3>${d.name}</h3><p class="muted" style="margin:6px 0 0">${d.route}</p><div class="eat">今日必吃：${d.eat}</div></div>
- <ol class="tl">${d.items.map(([t,ti,nt,tg,m])=>`<li class="${m?'must':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}</div></li>`).join('')}</ol>
- ${d.shop?`<details class="alt"><summary>逛街清單</summary><div class="shop">${SHOP.map(([h,l])=>`<div><h4>${h}</h4><dl>${l.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`).join('')}</div></details>`:''}
+ day.innerHTML=`<div class="dayhd"><span class="dno">Day ${i+1}・${d.d}（${d.w}）</span><h3>${d.name}</h3><p class="muted" style="margin:6px 0 0">${d.route}</p><div class="eat">今日必吃：${d.eat}</div>${(()=>{const rs=[...new Set(d.items.flatMap(x=>x[5]||[]))];return rs.length?`<div class="rlist">${rs.map(r=>`<button type="button" class="rbtn" data-r="${r}">路線地圖：${ROUTES[r].t}</button>`).join('')}</div>`:''})()}</div>
+ <ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt])=>`<li class="${m?'must':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}</div></li>`).join('')}</ol>
  <details class="alt"${d.altOpen?' open':''}><summary>${d.altT||'備案'}</summary><ul>${d.alt.map(a=>`<li>${a}</li>`).join('')}</ul></details>`;
  if(anim&&!calm.matches){day.classList.remove('pop');void day.offsetWidth;day.classList.add('pop')}
  save('day',i);
