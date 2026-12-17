@@ -111,7 +111,7 @@ details.alt ul{margin:8px 0 0;padding-left:20px;font-size:15px}
 body.lock{overflow:hidden}
 .sclose{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:var(--line);border-radius:50%;background:var(--card);font-size:24px;line-height:1;cursor:pointer;margin:0 0 -44px}
 .rhead{border:var(--line);border-radius:20px;overflow:hidden;background:#fff}
-.rart{display:block;width:100%;height:90px}
+.rart{display:block;width:100%;height:90px}.rmap{display:block;width:100%;height:auto}.ml{font-size:11px;fill:#3E3A39;paint-order:stroke;stroke:#FFF9EE;stroke-width:3px}.mn{font-size:11px;fill:#3E3A39;font-family:inherit}
 .rse{display:grid;grid-template-columns:1fr 1fr;border-top:var(--line);font-size:14px}
 .rse span{padding:8px 12px}.rse span+span{border-left:2px dashed var(--ink);text-align:right}
 .rse b{display:block;font-weight:400;font-size:12px;color:var(--soft)}
@@ -542,10 +542,40 @@ const ROUTES={
   tip:'13:00 從郵政博物館叫車回飯店附近買伴手禮，14:15 取行李。'}
 };
 const sheet=$('#sheet'),sbody=$('#sbody');let lastFocus;
+const RV=(pts,w)=>`<polyline points="${pts}" fill="none" stroke="#3E3A39" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="#A8D3E6" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ST=(pts)=>`<polyline points="${pts}" fill="none" stroke="#3E3A39" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".25"/><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const LB=(t,x,y,o='')=>`<text x="${x}" y="${y}" class="ml" ${o}>${t}</text>`;
+const MT=(x,y,t,a='start')=>`<g><circle cx="${x}" cy="${y}" r="7" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/><path d="M${x-3} ${y+3}v-6l3 4 3-4v6" fill="none" stroke="#3E3A39" stroke-width="1.6" stroke-linejoin="round"/>${LB(t,a==='end'?x-11:x+11,y+4,`text-anchor="${a}"`)}</g>`;
+const PEARL=(x,y)=>`<g stroke="#3E3A39" stroke-width="2" fill="#F2A497"><path d="M${x} ${y-30}V${y}" fill="none"/><circle cx="${x}" cy="${y-6}" r="6"/><circle cx="${x}" cy="${y-20}" r="4"/></g>`;
+const TREE=(x,y)=>`<g stroke="#3E3A39" stroke-width="2"><path d="M${x} ${y+12}v-6"/><circle cx="${x}" cy="${y}" r="8" fill="#B9DAA5"/></g>`;
+const WAVE=(x,y)=>`<path d="M${x} ${y}q4-4 8 0t8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+const BOAT=(x,y)=>`<g stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"><path d="M${x-10} ${y}h20l-4 6h-12z" fill="#F2A497"/><rect x="${x-5}" y="${y-6}" width="9" height="6" fill="#F6D27A"/></g>`;
+const BUND=()=>RV('-10,96 120,93 200,90',12)+RV('206,230 212,92 250,58 310,44',30)+WAVE(204,200)+WAVE(208,130)+WAVE(258,62)+BOAT(214,170)+TREE(110,130)+TREE(60,160)+TREE(90,60)+TREE(280,190)+PEARL(262,128)+LB('黃浦江',222,170,'transform="rotate(-88 222 170)"')+LB('蘇州河',20,86)+LB('浦東',258,150)+LB('外灘',150,150)+LB('北外灘',100,40);
+const MAPS={
+ wk:{base:()=>ST('0,206 300,140')+ST('40,186 70,140 95,100 112,64')+ST('112,64 290,40')+ST('276,0 276,220')+LB('淮海中路',190,178,'transform="rotate(-12 190 178)"')+LB('武康路',48,118,'transform="rotate(-58 48 118)"')+LB('安福路',170,40,'transform="rotate(-7 170 40)"')+LB('常熟路',282,200)+MT(22,206,'交通大學站')+TREE(140,110)+TREE(200,90)+TREE(30,60)+TREE(240,180),
+  p:[[44,180],[58,160],[70,140],[82,121],[95,100],[112,64],[134,61],[158,58],[182,55],[206,51],[230,48]]},
+ hh:{base:()=>ST('10,24 290,196')+LB('淮海中路',150,96,'transform="rotate(32 150 96)"')+MT(20,24,'陝西南路站')+MT(274,202,'黃陂南路站','end')+MT(120,150,'淮海中路站','end')+TREE(60,120)+TREE(230,60)+TREE(250,90),line:[40,52,262,178]},
+ yy:{base:()=>BUND()+ST('140,220 180,150 185,100')+LB('中山東二路',160,200,'transform="rotate(-62 160 200)"')+LB('豫園老城廂',10,192)+MT(18,160,'豫園站')+TREE(40,120)+TREE(70,140),
+  p:[[112,200],[90,186],[72,206],[104,166],[132,182],[184,138]]},
+ nj:{base:()=>ST('20,110 280,110')+LB('南京東路步行街',150,76,'text-anchor="middle"')+MT(24,140,'人民廣場站')+MT(262,140,'南京東路站','end')+LB('往外灘 ›',248,78)+TREE(60,60)+TREE(130,170)+TREE(220,165),line:[36,110,262,110]},
+ ljz:{base:()=>RV('40,230 36,120 70,46 150,26 310,22',30)+LB('黃浦江',52,150,'transform="rotate(-86 52 150)"')+LB('對岸是外灘',10,30)+PEARL(110,96)+`<g stroke="#3E3A39" stroke-width="2" fill="#fff"><rect x="196" y="74" width="10" height="44"/><path d="M212 118V62l5-6 5 6v56z"/><path d="M228 118V70l4-8 4 8v48z"/></g>`+WAVE(30,190)+WAVE(120,34)+BOAT(40,90)+TREE(260,170)+TREE(120,190)+LB('三件套',198,134),
+  p:[[170,178],[148,140],[110,104],[205,150],[70,140]]},
+ bund:{base:()=>BUND()+ST('150,230 185,150 186,96'),p:[[180,206],[160,186],[146,166],[184,146],[176,124]]},
+ nb:{base:()=>BUND(),p:[[232,26],[200,62],[164,56],[194,96],[182,152]]},
+ sz:{base:()=>BUND()+ST('120,222 186,150 186,96'),p:[[148,180],[186,158],[176,132],[160,110],[194,96],[126,96],[66,74]]}
+};
+function routeMap(id,r){const m=MAPS[id];if(!m)return '';
+ let p=m.p;if(!p){const [x1,y1,x2,y2]=m.line,n=r.s.length,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+  p=r.s.map((_,i)=>{const t=n>1?i/(n-1):0,o=(i%2?1:-1)*13;return[x1+dx*t+nx*o,y1+dy*t+ny*o]})}
+ const pts=p.map(q=>q.join(',')).join(' ');
+ return `<svg class="rmap" viewBox="0 0 300 220" role="img" aria-label="${r.t} 示意地圖"><defs><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#E8DCC8"/></pattern></defs><rect width="300" height="220" fill="#FFF9EE"/><rect width="300" height="220" fill="url(#dots)"/><g filter="url(#wob)">${m.base()}</g>
+ <g filter="url(#wob)"><polyline points="${pts}" fill="none" stroke="${r.c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="#3E3A39" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/></g>
+ ${p.map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="10" fill="${r.s[i][2]?'#F2A497':'#fff'}" stroke="#3E3A39" stroke-width="2.5"/><text x="${x}" y="${y+4}" text-anchor="middle" class="mn">${i+1}</text></g>`).join('')}</svg>`}
+
 function routeArt(r){return `<svg class="rart" viewBox="0 0 340 90" preserveAspectRatio="none" aria-hidden="true"><rect width="340" height="90" fill="${r.c}"/><path d="M0 70Q60 55 120 66T240 60T340 64V90H0Z" fill="#fff" opacity=".55"/><path d="M34 48C90 10 120 78 170 44S240 16 270 44" fill="none" stroke="#3E3A39" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><g stroke="#3E3A39" stroke-width="3"><circle cx="34" cy="48" r="11" fill="#fff"/><path d="M270 56V22" /><path d="M270 22h22l-6 7 6 7h-22" fill="#fff" stroke-linejoin="round"/></g><circle cx="34" cy="48" r="4" fill="#3E3A39"/></svg>`}
 function openRoute(id){const r=ROUTES[id];if(!r)return;lastFocus=document.activeElement;
  const cnt={};r.s.forEach(x=>{cnt[x[1]]=(cnt[x[1]]||0)+1});const nm=r.s.filter(x=>x[2]).length;
- sbody.innerHTML=`<div class="rhead">${routeArt(r)}<div class="rse"><span><b>起點</b>${r.a}</span><span><b>終點</b>${r.b}</span></div></div>
+ sbody.innerHTML=`<div class="rhead">${routeMap(id,r)||routeArt(r)}<div class="rse"><span><b>起點</b>${r.a}</span><span><b>終點</b>${r.b}</span></div></div><p class="muted" style="margin:6px 0 0;font-size:13px">示意圖，位置是大概的，實際導航請用高德地圖</p>
  <p class="muted" style="margin:12px 0 2px">${r.w}・${r.d}</p><h3 id="stitle" style="font-size:24px">${r.t}</h3>
  <p class="how"><b>怎麼走</b>${r.how}</p>
  <div class="legend"><span><i class="lg"></i>必逛 ${nm}</span>${Object.entries(K_ICON).filter(([k])=>k!=='must'&&cnt[k]).map(([k,[ic,c,l]])=>`<span><svg><use href="#${ic}"/></svg>${l} ${cnt[k]}</span>`).join('')}</div>
