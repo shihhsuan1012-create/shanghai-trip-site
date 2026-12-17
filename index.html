@@ -94,6 +94,13 @@ nav a.on{border-color:var(--ink);background:var(--yellow)}
 .tag{border:2px solid var(--ink);border-radius:999px;padding:0 9px;font-size:13px;white-space:nowrap;background:var(--card)}
 .t-car{background:var(--yellow)}.t-van{background:var(--coral)}.t-walk{background:var(--green)}.t-air{background:var(--blue)}.t-book{background:#fff;border-style:dashed}
 .badge{display:inline-block;background:var(--coral);border:2px solid var(--ink);border-radius:8px;padding:0 6px;font-size:13px;margin-right:6px;vertical-align:2px;transform:rotate(-4deg)}
+.t-pa{background:var(--coral);font-weight:700}.t-sb{background:#fff;border-style:dashed}.t-sh{background:var(--blue)}.t-fd{background:var(--yellow)}.t-bu{background:var(--green)}.t-ph{background:#FBD3E0}.t-op{background:#eee;color:var(--soft);border-color:var(--soft)}
+.tl li.pa .bx{border-left:9px solid var(--coral)}.tl li.q .bx{border-style:dashed}
+.dtip{margin-top:10px;background:var(--card);border:2px dashed var(--ink);border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.9}.dtip .tag{display:inline-block;line-height:1.5}
+.pbtn{background:#FBD3E0}
+.psk{display:block;width:100%;height:auto;border:var(--line);border-radius:18px;background:#FFF9EE}
+.shot{margin-top:16px}.shot h4{margin:8px 0 2px;font-weight:400;font-size:18px}.shot p{margin:0;font-size:15px}
+.psrc{display:inline-block;margin-top:10px;text-decoration:none}
 details.alt{margin-top:16px;border:2px dashed var(--ink);border-radius:16px;padding:10px 14px;background:var(--card)}
 details.alt summary{cursor:pointer;min-height:28px}
 details.alt ul{margin:8px 0 0;padding-left:20px;font-size:15px}
@@ -404,16 +411,50 @@ $('#fl').innerHTML=FL.map(f=>`<article class="card ${f.cls}">
 </article>`).join('');
 
 /* ---------- 每日行程 ---------- */
-const T={car:['叫車','t-car'],car2:['兩台車','t-car'],van:['六座商務車','t-van'],walk:['步行','t-walk'],air:['飛機','t-air'],book:['要訂位','t-book'],ok:['已訂好','t-walk']};
+const T={car:['叫車','t-car'],car2:['兩台車','t-car'],van:['六座商務車','t-van'],walk:['步行','t-walk'],air:['飛機','t-air'],book:['要訂位','t-book'],ok:['已訂好','t-walk'],pa:['尊享卡・免排隊','t-pa'],sb:['要排隊・太久就跳過','t-sb'],sh:['表演','t-sh'],fd:['吃','t-fd'],bu:['買','t-bu'],ph:['拍照','t-ph'],op:['可捨','t-op']};
 const DAYS=[
- {d:'12/31',w:'四',name:'迪士尼跨年',route:'浦東機場 → 萬怡寄行李 → 迪士尼樂園 → 萬怡',eat:'園區餐廳（先用 App 預約跨年晚餐）',items:[
+ {d:'12/31',w:'四',name:'迪士尼跨年',map:'dis',route:'浦東機場 → 萬怡寄行李 → 米奇大街 → 玩具總動員 → 夢幻世界 → 瘋狂動物城 → 寶藏灣 → 探險島 → 明日世界 → 城堡煙火 → 萬怡',eat:'小熊維尼牛肉蘑菇三明治、手撕豬肉米奇手包、皮諾丘烤牛肉披薩、岩鹽焦糖華夫餅、瓜爪冰棍',
+  tip:'<b>怎麼看：</b><span class="tag t-pa">尊享卡・免排隊</span> 照時間去就好。<span class="tag t-sb">要排隊</span> 先看 App 上的排隊時間，太久就跳過。<span class="tag t-op">可捨</span> 時間不夠先放掉。有 <b>📷 看拍照示範</b> 的可以點開看構圖。時間是估計值，排隊久就往後順延。',
+  items:[
   ['10:00','抵達浦東機場，入境、領行李','6 人約 60～90 分鐘',['air']],
   ['11:30','叫車到迪士尼附近萬怡寄行李','車程約 35 分鐘',['van']],
-  ['13:00','上海迪士尼樂園入園','日期票已訂好',['walk'],1],
-  ['13:00～','園區遊玩','用尊享卡搭 2～3 項最想玩的設施，其餘時間看表演',[]],
-  ['晚上','城堡跨年慶典、夜間表演','時間看迪士尼 App',[],1],
-  ['表演後','回萬怡入住','散場人潮多，先問飯店有沒有接駁車',[]]],
-  alt:['不想等到最後：看完夜間表演就先回飯店，避開散場人潮','迪士尼小鎮：入園前或出園後逛，可以吃東西、買紀念品']},
+  ['12:45','抵達迪士尼、安檢入園','日期票已訂好。跨年夜安檢可能要 15～30 分鐘。<b>入園先開 App，確認童話書場次、尊享卡要不要預約時段、煙火預留區幾點到</b>',['walk'],1],
+  ['13:10','雪寶的冬日溫暖（奇妙有你歡慶團）','奇想花園。13:05 前進得了園才去，不然直接跳過',['sh','op']],
+  ['13:20','聖誕搖擺舞','米奇大街。錯過的話 14:55 還有一場',['sh']],
+  ['13:50','米奇妙游童話書','華特迪士尼大劇院，約 28 分鐘。用尊享卡預留位，場次以 App 為準，剛好避開 14:15 巡遊人潮',['pa','sh'],1],
+  ['14:20','米奇大街拍照','甜心商店、餅餅甜品屋、Olu 和托尼互動點對面的櫥窗，三個點約 5 分鐘，快速拍',['ph'],0,0,'mainst'],
+  ['14:25','正對城堡的欄杆轉角','約 5 分鐘。奇想花園湖邊，比較不會拍到路人，15:00 後光線更好',['ph'],0,0,'rail'],
+  ['14:30','胡迪牛仔嘉年華','玩具總動員園區。入口的巨型玩具也可以順便拍',['sb','ph'],0,0,'toy'],
+  ['15:20','岩鹽焦糖華夫餅','胡迪牛仔嘉年華對面',['fd']],
+  ['15:25','彈簧狗團團轉','排隊超過 20 分鐘就跳過',['sb','op']],
+  ['15:50','小飛俠天空奇遇','夢幻世界',['pa']],
+  ['16:05','唐老鴨見面會','夢幻世界。見面會通常傍晚就結束，要趁這段時間',['sb']],
+  ['16:35','愛麗絲茶話會＋城堡拱門剪影','12/31 上海約 17:00 日落，這段是一天最美的光',['ph'],0,0,'alice'],
+  ['16:55','小熊維尼歷險記','',['sb']],
+  ['17:25','小熊維尼美食鋪：牛肉蘑菇三明治','外帶邊走邊吃，晚餐吃披薩',['fd']],
+  ['17:25','旋轉蜂蜜罐','時間緊就先捨',['sb','op']],
+  ['17:30','七個小矮人礦山車','',['pa'],1],
+  ['17:50','手撕豬肉米奇手包','礦山車附近',['fd']],
+  ['17:55','瘋狂動物城：熱力追蹤','',['pa','ph'],1,0,'zpd'],
+  ['18:10','瓜爪冰棍','買了就走，巡遊快開始了',['fd']],
+  ['18:15','迪士尼奇幻冬日巡遊（夜場）','先在 App 地圖看巡遊路線，找離瘋狂動物城或夢幻世界近的路邊',['sh','ph'],1,0,'parade'],
+  ['18:45','芙芙時裝店','瘋狂動物城，頭飾、服裝、徽章（推測是你說的露露精品店）',['bu']],
+  ['19:00','皮諾丘鄉村廚房：烤牛肉披薩','夢幻世界，晚餐',['fd']],
+  ['19:25','皮諾丘對面的城堡平台','IG 影片的機位，吃完就在旁邊，約 10 分鐘',['ph'],0,0,'deck'],
+  ['19:35','晶彩奇航','坐船看晚上的城堡，有空就去',['pa','op']],
+  ['19:50','加勒比海盜：沉落寶藏之戰','寶藏灣',['pa','ph'],1,0,'ship'],
+  ['20:10','迪士尼簽名徽章（寶藏灣店）','加勒比海盜斜對面的商店',['bu'],1],
+  ['20:15','翱翔・飛越地平線','探險島',['pa'],1],
+  ['20:30','花栗鼠小廚：香脆榛子醬可頌','探險島。小吃攤晚上可能提早收，有開就買',['fd','op']],
+  ['20:35','創極速光輪','明日世界，晚上頂棚會發光',['pa','ph'],1,0,'tron'],
+  ['20:50','巴斯光年星際營救','在創極速光輪旁邊，來得及就去',['pa','op']],
+  ['20:55','到煙火預留區','奇夢之光幻影秀，用尊享卡預留位，幾點要到以 App 為準',['pa']],
+  ['21:15','跨年煙火秀','城堡前',['sh','ph'],1,0,'fw'],
+  ['21:40','小飛象','奇想花園，煙火後看排隊時間決定',['sb','op']],
+  ['21:50','噴氣背包飛行器／漫威英雄總部','22:00 關園前還能排就去',['sb','op']],
+  ['22:00','回萬怡入住','散場人潮多，先問飯店有沒有接駁車',[]]],
+  altT:'時間不夠怎麼辦',
+  alt:['先捨：旋轉蜂蜜罐、彈簧狗團團轉、漫威英雄總部，再來是唐老鴨見面會','尊享卡唯一沒排進去的是雷鳴山漂流（探險島，冬天會濕，想玩就帶雨衣）','14:15 那場巡遊不用特地看，剛好遇到再看','城堡右側面（小紅書機位）：大家看巡遊時人最少，但跟 18:15 巡遊撞，有空再拍 <button type="button" class="rbtn pbtn" data-p="side">📷 看示範</button>','世界商店在樂園外的迪士尼小鎮，也只開到 22:00。想去就 12:45 入園前先繞過去']},
  {d:'1/1',w:'五',name:'人和館、武康路、淮海中路、豫園夜景',route:'萬怡 → 逸扉寄行李 → 人和館（靜安寺）→ 武康路、安福路 → 淮海中路（TX淮海）→ 小吊梨湯（豫園）→ 豫園夜景 → 外灘 → 逸扉',eat:'人和館本幫菜（偏甜不辣）、小吊梨湯、光明邨鮮肉月餅',items:[
   ['09:00','萬怡退房，到逸扉寄行李','約 50 分鐘。今天中途不回飯店：寄行李時問能不能先辦入住，晚上直接拿房卡',['van']],
   ['10:15','前往人和館靜安寺店','約 25～30 分鐘（連假抓寬一點）',['car2']],
@@ -457,6 +498,18 @@ const DAYS=[
 /* ---------- 散步路線 ---------- */
 const K_ICON={must:['i-star','#F2A497','必逛'],food:['i-food','#F6D27A','美食'],shop:['i-bag','#A8D3E6','逛街'],see:['i-cam','#B9DAA5','拍照']};
 const ROUTES={
+ dis:{t:'迪士尼環狀路線',w:'12/31 12:45～22:00',c:'#F2A497',nl:1,a:'米奇大街（入口）',b:'城堡前看 21:15 煙火',d:'繞園區一圈，大致不走回頭路',
+  how:'從入口的米奇大街進去，先往左走，順時針繞一圈：玩具總動員 → 夢幻世界 → 瘋狂動物城 → 寶藏灣 → 探險島 → 明日世界，最後回到城堡前看煙火。',
+  s:[['米奇大街・奇想花園','must',1,'12:45～14:30 童話書、聖誕搖擺舞、拍照'],
+   ['玩具總動員','must',0,'14:30～15:50 胡迪、華夫餅、彈簧狗'],
+   ['夢幻世界','must',1,'15:50～17:55 小飛俠、唐老鴨、愛麗絲、維尼、礦山車'],
+   ['瘋狂動物城','must',1,'17:55～18:45 熱力追蹤、瓜爪冰棍、巡遊、芙芙時裝店'],
+   ['夢幻世界（晚餐）','food',0,'19:00～19:50 皮諾丘披薩、城堡平台、晶彩奇航'],
+   ['寶藏灣','must',1,'19:50～20:15 加勒比海盜、簽名徽章'],
+   ['探險島','must',0,'20:15～20:35 飛越地平線、花栗鼠可頌'],
+   ['明日世界','must',1,'20:35～20:55 創極速光輪、巴斯光年'],
+   ['城堡前煙火','must',1,'20:55 到預留區，21:15 煙火']],
+  tip:'只有晚餐那段會走回夢幻世界一下，皮諾丘就在瘋狂動物城旁邊，不會太遠。'},
  wk:{t:'武康路 → 安福路',w:'1/1 12:50～14:30',c:'#F2A497',a:'武康大樓（叫車下車）',b:'安福路東端（常熟路口）',d:'約 1.5 公里・慢慢逛 1.5 小時',
   how:'在武康大樓下車，沿武康路往北走，走到底右轉安福路，一路往東逛到常熟路。',
   s:[['武康大樓','see',1,'1924 年的紅磚船形大樓，是住宅，從對面人行道拍就好'],
@@ -552,6 +605,8 @@ const WAVE=(x,y)=>`<path d="M${x} ${y}q4-4 8 0t8 0" fill="none" stroke="#fff" st
 const BOAT=(x,y)=>`<g stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"><path d="M${x-10} ${y}h20l-4 6h-12z" fill="#F2A497"/><rect x="${x-5}" y="${y-6}" width="9" height="6" fill="#F6D27A"/></g>`;
 const BUND=()=>RV('-10,96 120,93 200,90',12)+RV('206,230 212,92 250,58 310,44',30)+WAVE(204,200)+WAVE(208,130)+WAVE(258,62)+BOAT(214,170)+TREE(110,130)+TREE(60,160)+TREE(90,60)+TREE(280,190)+PEARL(262,128)+LB('黃浦江',222,170,'transform="rotate(-88 222 170)"')+LB('蘇州河',20,86)+LB('浦東',258,150)+LB('外灘',150,150)+LB('北外灘',100,40);
 const MAPS={
+ dis:{base:()=>`<ellipse cx="150" cy="105" rx="62" ry="46" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><ellipse cx="150" cy="105" rx="34" ry="24" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2"/>`+CAS(132,72,.2,'#F2A497')+ST('150,220 150,150')+TREE(20,20)+TREE(280,20)+TREE(285,200)+TREE(15,205)+LB('米奇大街',158,206)+LB('玩具總動員',30,200)+LB('夢幻世界',8,118)+LB('瘋狂動物城',22,24)+LB('寶藏灣',196,20)+LB('探險島',246,82)+LB('明日世界',236,190)+LB('入口',158,218),
+  p:[[150,182],[62,172],[52,124],[80,42],[112,50],[218,36],[262,104],[230,168],[150,138]]},
  wk:{base:()=>ST('0,206 300,140')+ST('40,186 70,140 95,100 112,64')+ST('112,64 290,40')+ST('276,0 276,220')+LB('淮海中路',190,178,'transform="rotate(-12 190 178)"')+LB('武康路',48,118,'transform="rotate(-58 48 118)"')+LB('安福路',170,40,'transform="rotate(-7 170 40)"')+LB('常熟路',282,200)+MT(22,206,'交通大學站')+TREE(140,110)+TREE(200,90)+TREE(30,60)+TREE(240,180),
   p:[[44,180],[58,160],[70,140],[82,121],[95,100],[112,64],[134,61],[158,58],[182,55],[206,51],[230,48]]},
  hh:{base:()=>ST('10,24 290,196')+LB('淮海中路',150,96,'transform="rotate(32 150 96)"')+MT(20,24,'陝西南路站')+MT(274,202,'黃陂南路站','end')+MT(120,150,'淮海中路站','end')+TREE(60,120)+TREE(230,60)+TREE(250,90),line:[40,52,262,178]},
@@ -578,13 +633,69 @@ function openRoute(id){const r=ROUTES[id];if(!r)return;lastFocus=document.active
  sbody.innerHTML=`<div class="rhead">${routeMap(id,r)||routeArt(r)}<div class="rse"><span><b>起點</b>${r.a}</span><span><b>終點</b>${r.b}</span></div></div><p class="muted" style="margin:6px 0 0;font-size:13px">示意圖，位置是大概的，實際導航請用高德地圖</p>
  <p class="muted" style="margin:12px 0 2px">${r.w}・${r.d}</p><h3 id="stitle" style="font-size:24px">${r.t}</h3>
  <p class="how"><b>怎麼走</b>${r.how}</p>
- <div class="legend"><span><i class="lg"></i>必逛 ${nm}</span>${Object.entries(K_ICON).filter(([k])=>k!=='must'&&cnt[k]).map(([k,[ic,c,l]])=>`<span><svg><use href="#${ic}"/></svg>${l} ${cnt[k]}</span>`).join('')}</div>
- <ol class="sta" style="--rc:${r.c}">${r.s.map(([n,k,m,note],i)=>{const [ic,c]=K_ICON[k];return `<li><span class="sn" style="background:${m?'#F2A497':'#fff'}"><svg><use href="#${ic}"/></svg></span><div><div class="stn"><small>${i+1}</small> ${n}${m?' <span class="badge">必逛</span>':''}</div>${note?`<div class="nt">${note}</div>`:''}</div></li>`}).join('')}</ol>
+ ${r.nl?'':`<div class="legend"><span><i class="lg"></i>必逛 ${nm}</span>${Object.entries(K_ICON).filter(([k])=>k!=='must'&&cnt[k]).map(([k,[ic,c,l]])=>`<span><svg><use href="#${ic}"/></svg>${l} ${cnt[k]}</span>`).join('')}</div>`}
+ <ol class="sta" style="--rc:${r.c}">${r.s.map(([n,k,m,note],i)=>{const [ic,c]=K_ICON[k];return `<li><span class="sn" style="background:${m?'#F2A497':'#fff'}"><svg><use href="#${ic}"/></svg></span><div><div class="stn"><small>${i+1}</small> ${n}${m&&!r.nl?' <span class="badge">必逛</span>':''}</div>${note?`<div class="nt">${note}</div>`:''}</div></li>`}).join('')}</ol>
  ${r.tip?`<p class="rtip">${r.tip}</p>`:''}`;
  sheet.hidden=false;document.body.classList.add('lock');sbody.scrollTop=0;$('#sclose').focus()}
 function closeRoute(){sheet.hidden=true;document.body.classList.remove('lock');if(lastFocus)lastFocus.focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){openRoute(b.dataset.r);return}if(e.target===sheet||e.target.closest('#sclose'))closeRoute()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeRoute()});
+
+/* ---------- 拍照示範 ---------- */
+const INK='#3E3A39',NIGHT='#3B4766';
+const CAS=(x,y,s,f='#fff')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M20 200V120h14V90l8-18 8 18v30h16V70l10-28 10 28v20h12V40l12-36 12 36v50h12V70l10-28 10 28v50h16V90l8-18 8 18v30h14v80z" fill="${f}" stroke="${INK}" stroke-width="${3/s}" stroke-linejoin="round"/>`;
+const PP=(x,y,s,f='#F2A497')=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="${2.5/s}" stroke-linejoin="round"><path d="M-12 0l4-34h16l4 34z" fill="${f}"/><circle cx="0" cy="-44" r="10" fill="${f===INK?INK:'#FFE9DC'}"/></g>`;
+const CAM=(x,y,a,t,tx=x,ty=y+24)=>`<g transform="translate(${x} ${y}) rotate(${a})" stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M14 0h22M30-5l6 5-6 5" fill="none" stroke-dasharray="0" /><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#F6D27A"/><circle r="4" fill="#fff"/></g>${t?`<text x="${tx}" y="${ty}" class="ml" text-anchor="middle">${t}</text>`:''}`;
+const TX=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" class="ml" text-anchor="${a}">${t}</text>`;
+const RAIL=(y,c=INK)=>`<g stroke="${c}" stroke-width="4" stroke-linecap="round"><path d="M0 ${y}H300"/>${[20,60,100,140,180,220,260].map(x=>`<path d="M${x} ${y}v40"/>`).join('')}</g>`;
+const LAMP=(x,y,h=100)=>`<g stroke="${INK}" stroke-width="3"><path d="M${x} ${y}v-${h}"/><rect x="${x-8}" y="${y-h-18}" width="16" height="18" rx="4" fill="#F6D27A"/></g>`;
+const WATER=y=>`<rect y="${y}" width="300" height="${200-y}" fill="#A8D3E6"/><path d="M30 ${y+20}q6-6 12 0t12 0M180 ${y+34}q6-6 12 0t12 0M110 ${y+50}q6-6 12 0t12 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+const XT=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="${2.5/s}" stroke-linejoin="round"><path d="M0-90l24 40h-12l20 34h-14l22 36h-80l22-36h-14l20-34h-12z" fill="#B9DAA5"/><rect x="-6" y="20" width="12" height="12" fill="#C9A27A"/><path d="M0-102l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z" fill="#F6D27A"/></g>`;
+const PLUSH=(x,y,r)=>`<g stroke="${INK}" stroke-width="2.5"><circle cx="${x-r*.7}" cy="${y-r*.8}" r="${r*.35}" fill="#FBD3E0"/><circle cx="${x+r*.7}" cy="${y-r*.8}" r="${r*.35}" fill="#FBD3E0"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/></g>`;
+const BURST=(x,y,r,c)=>`<g stroke="${c}" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const q=a*Math.PI/180;return `<path d="M${x+Math.cos(q)*r*.35} ${y+Math.sin(q)*r*.35}L${x+Math.cos(q)*r} ${y+Math.sin(q)*r}"/>`}).join('')}</g>`;
+const SKETCH={
+ shop:()=>`<rect width="300" height="200" fill="#FFEFD2"/>${XT(80,160,1.2)}<g stroke="${INK}" stroke-width="2.5"><rect x="160" y="90" width="110" height="80" fill="#F2A497"/><path d="M155 90h120l-8-22H163z" fill="#fff"/><path d="M175 68v22M195 68v22M215 68v22M235 68v22M255 68v22"/></g>${PP(140,190,1.1)}${TX(150,22,'室內偏黃：拍 RAW，事後把色溫調冷')}`,
+ tower:()=>`<rect width="300" height="200" fill="#FFF4E8"/>${PLUSH(195,170,22)}${PLUSH(160,170,20)}${PLUSH(230,170,20)}${PLUSH(178,128,19)}${PLUSH(214,128,19)}${PLUSH(196,88,18)}${PP(95,192,1)}${CAM(255,30,135,'站高一點往下拍',230,22)}`,
+ window:()=>`<rect width="300" height="200" fill="#FFF9EE"/><circle cx="262" cy="34" r="20" fill="#F6D27A" stroke="${INK}" stroke-width="2.5"/><g stroke="${INK}" stroke-width="3"><rect x="30" y="40" width="200" height="110" rx="6" fill="#A8D3E6"/><path d="M130 40v110"/></g>${XT(80,140,.6)}${PLUSH(180,128,14)}${RAIL(160)}${PP(160,195,1.2)}${TX(150,28,'下午逆光最美・扶欄杆側身抬腳')}`,
+ rail:()=>`<rect width="300" height="200" fill="#DDEFF7"/>${CAS(170,8,.62)}${WATER(132)}<g stroke="${INK}" stroke-width="5" stroke-linecap="round"><path d="M0 150L150 170"/><path d="M40 155v45M100 163v37"/></g>${PP(64,196,1.25)}${TX(80,30,'人在左下，城堡在右上')}${TX(80,48,'手肘靠欄杆，鏡頭放低一點')}`,
+ teacup:()=>`<rect width="300" height="200" fill="#E9F3D9"/>${CAS(60,-6,.95)}<g stroke="${INK}" stroke-width="3"><ellipse cx="150" cy="178" rx="70" ry="30" fill="#F2A497"/><path d="M220 168q28-4 22 22" fill="none"/></g>${PP(235,198,.95)}${CAM(34,182,-40,'蹲低往上拍',46,196)}`,
+ arch:()=>`<rect width="300" height="200" fill="#FBC9A8"/><rect y="120" width="300" height="80" fill="#F6B08F"/><circle cx="150" cy="122" r="28" fill="#F6D27A"/><path d="M0 0H300V200H232V96A82 82 0 0 0 68 96V200H0Z" fill="${INK}"/><g stroke="#F6D27A" stroke-width="2"><path d="M150 0v28"/><path d="M134 34h32" /></g><circle cx="134" cy="38" r="3" fill="#F6D27A"/><circle cx="150" cy="40" r="3" fill="#F6D27A"/><circle cx="166" cy="38" r="3" fill="#F6D27A"/>${PP(150,198,1.25,INK)}${TX(150,74,'站拱門正中，對著夕陽拍剪影')}`,
+ deck:()=>`<rect width="300" height="200" fill="${NIGHT}"/><path d="M110 110q40-30 100-8l20 20H100z" fill="#8C7E73" stroke="${INK}" stroke-width="2.5"/>${CAS(122,-10,.58,'#F6D27A')}<rect y="160" width="300" height="40" fill="#C9A27A"/>${RAIL(140,'#7A5A3A')}${LAMP(56,160,110)}${PP(150,196,1.2)}${TX(220,186,'木欄杆＋路燈＋城堡')}`,
+ toy:()=>`<rect width="300" height="200" fill="#FFF4D6"/><g stroke="${INK}" stroke-width="3"><rect x="150" y="110" width="80" height="80" fill="#A8D3E6"/><rect x="170" y="40" width="60" height="70" fill="#F2A497"/><rect x="188" y="0" width="44" height="40" fill="#B9DAA5"/></g><text x="190" y="160" class="ml" text-anchor="middle" style="font-size:30px">A</text>${PP(110,192,.7)}${CAM(46,184,-55,'蹲低往上拍，人變很小',70,198)}`,
+ zpd:()=>`<rect width="300" height="200" fill="#E3EEF7"/><g stroke="${INK}" stroke-width="3"><rect x="50" y="50" width="200" height="140" fill="#fff"/><path d="M40 50h220l-20-24H60z" fill="#A8D3E6"/><path d="M90 70v120M210 70v120"/><rect x="125" y="120" width="50" height="70" fill="#3B4766"/></g><text x="150" y="44" class="ml" text-anchor="middle" style="font-size:16px">ZPD</text>${PP(150,196,1.1)}${TX(150,104,'站正門中間，拍全身含招牌')}`,
+ parade:()=>`<rect width="300" height="200" fill="${NIGHT}"/><g stroke="${INK}" stroke-width="3"><rect x="60" y="90" width="180" height="70" rx="14" fill="#F2A497"/><path d="M90 90V50h40l20-20 20 20h40v40" fill="#F6D27A"/><circle cx="100" cy="174" r="14" fill="#fff"/><circle cx="200" cy="174" r="14" fill="#fff"/></g>${[70,100,130,160,190,220].map(x=>`<circle cx="${x}" cy="104" r="4" fill="#FFF4D6"/>`).join('')}${TX(150,24,'人像或夜景模式・花車經過時連拍')}`,
+ ship:()=>`<rect width="300" height="200" fill="${NIGHT}"/>${WATER(150)}<g stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path d="M40 110h220l-30 50H70z" fill="#8C6A4A"/><path d="M110 110V30M190 110V40" /><path d="M112 36l50 20-50 20z M192 46l40 16-40 16z" fill="#fff"/></g>${[80,120,160,200].map(x=>`<circle cx="${x}" cy="128" r="5" fill="#F6D27A" stroke="${INK}" stroke-width="2"/>`).join('')}${TX(150,190,'站碼頭邊，拍船身側面')}`,
+ tron:()=>`<rect width="300" height="200" fill="#1F2740"/><path d="M-10 70Q150-10 310 70" fill="none" stroke="#7FE0FF" stroke-width="14" stroke-linecap="round"/><path d="M-10 70Q150-10 310 70" fill="none" stroke="#fff" stroke-width="3"/>${PP(150,170,1.5,INK)}${CAM(150,192,-90,'')}${TX(230,186,'手機貼地往上拍')}${TX(150,110,'拍成藍光剪影')}`,
+ fw:()=>`<rect width="300" height="200" fill="#26304D"/>${BURST(80,50,40,'#F2A497')}${BURST(220,40,34,'#F6D27A')}${BURST(150,24,22,'#A8D3E6')}${CAS(100,118,.52,'#F6D27A')}${TX(150,112,'城堡放畫面下方三分之一')}`,
+ side:()=>`<rect width="300" height="200" fill="#DDEFF7"/>${CAS(130,18,.66)}${LAMP(70,196,120)}${PP(110,196,1)}${TX(80,30,'人少時拍城堡側面加路燈')}`
+};
+const XHS=['看小紅書原筆記','http://xhslink.com/o/GKRr4S89dG'],IG=['看 IG 原影片','https://www.instagram.com/reel/DcyqU_RyxF4/'];
+const PH={
+ mainst:{t:'米奇大街三個機位',w:'12/31 14:20・米奇大街・約 5 分鐘',src:XHS,s:[
+  ['甜心商店','shop','在 Avenue M 百貨裡。聖誕樹和雪莉玫攤位，靠在攤位邊回頭看鏡頭。燈光一整天都偏黃，可以拍 RAW 檔再把色溫調冷。'],
+  ['餅餅甜品屋（CookieAnn）','tower','門口的可琦安玩偶塔。跪坐在塔前抱一隻玩偶，攝影的人站高一點往下拍，整座塔都入鏡。烤箱造景也好看。'],
+  ['Olu 和托尼互動點對面的櫥窗','window','聖誕裝飾櫥窗，下午逆光最美。扶著欄杆側身、抬起一隻腳。']],tip:'14:15 巡遊如果還在經過，先拍室內的甜心商店和餅餅甜品屋。'},
+ rail:{t:'正對城堡的欄杆轉角',w:'12/31 14:25・奇想花園湖邊・約 5 分鐘',src:XHS,s:[['欄杆轉角','rail','手肘靠在欄杆上，人放畫面左下，城堡和湖面放右上，鏡頭稍微放低。這個角度不容易拍到路人。']],tip:'原 PO 說 15:00 後光線更好，晚一點拍也可以。'},
+ toy:{t:'玩具總動員入口的巨型玩具',w:'12/31 14:30・玩具總動員',src:0,s:[['巨型玩具','toy','攝影的人蹲低、手機往上拍，玩具顯得很大，人像玩具一樣小。']]},
+ alice:{t:'愛麗絲茶話會＋城堡拱門剪影',w:'12/31 16:35・城堡後方・日落前',src:XHS,s:[
+  ['愛麗絲茶話會','teacup','在愛麗絲夢遊仙境迷宮裡。坐在茶壺旁邊，攝影的人蹲低往上拍，背景的城堡會變很大。'],
+  ['城堡拱門剪影','arch','穿過城堡的拱門走道，人站拱門正中間，對著夕陽天空拍成剪影，吊燈放在畫面正上方。']],tip:'12/31 上海大約 17:00 日落，16:35～17:00 是一天最美的光。'},
+ zpd:{t:'動物城警察局（ZPD）門口',w:'12/31 17:55・瘋狂動物城',src:0,s:[['ZPD 正門','zpd','戴茱蒂或尼克帽，站正門中間，拍全身加上招牌。']]},
+ parade:{t:'冬日巡遊夜場',w:'12/31 18:15・巡遊路線旁',src:0,s:[['夜間花車','parade','手機開人像或夜景模式，花車經過時連拍，比單張好抓到表情。']]},
+ deck:{t:'皮諾丘對面的城堡平台',w:'12/31 19:25・夢幻世界・約 10 分鐘',src:IG,s:[['木平台城堡機位','deck','走進皮諾丘鄉村廚房對面的小房子，搭電梯按 1 樓，出來往左走，是一片有遮陽傘桌椅的木平台。站在有路燈的木欄杆前，城堡就在背後山石上方。原影片擺米奇手勢、單腳抬起。']],tip:'晚上城堡亮燈，一樣好拍。'},
+ ship:{t:'寶藏灣的海盜船',w:'12/31 19:50・寶藏灣',src:0,s:[['海盜船','ship','站在碼頭邊拍船身側面，晚上船上有燈光。']]},
+ tron:{t:'創極速光輪發光頂棚',w:'12/31 20:35・明日世界',src:0,s:[['藍光剪影','tron','人站在頂棚下方，攝影的人把手機貼近地面往上拍，拍成藍光剪影。']]},
+ fw:{t:'跨年城堡煙火',w:'12/31 21:15・城堡前',src:0,s:[['城堡煙火','fw','先把手機固定好、直拍，城堡放在畫面下方三分之一。開場前就開始錄影，事後再截圖。']]},
+ side:{t:'城堡右側面',w:'巡遊時段・有空再拍',src:XHS,s:[['城堡側面','side','大家去看花車的時候這裡人最少，可以拍城堡側面加路燈。']],tip:'跟 18:15 巡遊時間撞，所以沒排進時間表。'}
+};
+function openPhoto(id){const p=PH[id];if(!p)return;lastFocus=document.activeElement;
+ sbody.innerHTML=`<p class="muted" style="margin:6px 0 0">${p.w}</p><h3 id="stitle" style="font-size:24px">📷 ${p.t}</h3>
+ ${p.s.map(([n,k,how])=>`<div class="shot">${SKETCH[k]?`<svg class="psk" viewBox="0 0 300 200" role="img" aria-label="${n} 構圖示意">${SKETCH[k]()}<g fill="none" stroke="${INK}" stroke-width="1.2" stroke-dasharray="4 5" opacity=".3"><path d="M100 0V200M200 0V200M0 67H300M0 133H300"/></g></svg>`:''}<h4>${n}</h4><p>${how}</p></div>`).join('')}
+ ${p.tip?`<p class="rtip">${p.tip}</p>`:''}
+ <p class="muted" style="margin:12px 0 0;font-size:13px">示範圖是構圖示意（虛線是三等分線）。${p.src?'實際畫面請看原 PO：':'這個機位是園區常見拍法。'}</p>
+ ${p.src?`<a class="rbtn psrc" href="${p.src[1]}" target="_blank" rel="noopener">${p.src[0]} ›</a>`:''}`;
+ sheet.hidden=false;document.body.classList.add('lock');sbody.scrollTop=0;$('#sclose').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openPhoto(b.dataset.p)});
 
 const tabs=$('#tabs'),day=$('#day');
 tabs.innerHTML=DAYS.map((d,i)=>`<button class="tab" role="tab" id="tab${i}" aria-controls="day" data-i="${i}"><b>${d.d}</b><small>Day ${i+1}・${d.w}</small></button>`).join('');
@@ -592,8 +703,8 @@ function showDay(i,anim){
  const d=DAYS[i];
  tabs.querySelectorAll('.tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
  day.setAttribute('aria-labelledby','tab'+i);
- day.innerHTML=`<div class="dayhd"><span class="dno">Day ${i+1}・${d.d}（${d.w}）</span><h3>${d.name}</h3><p class="muted" style="margin:6px 0 0">${d.route}</p><div class="eat">今日必吃：${d.eat}</div>${(()=>{const rs=[...new Set(d.items.flatMap(x=>x[5]||[]))];return rs.length?`<div class="rlist">${rs.map(r=>`<button type="button" class="rbtn" data-r="${r}">路線地圖：${ROUTES[r].t}</button>`).join('')}</div>`:''})()}</div>
- <ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt])=>`<li class="${m?'must':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}</div></li>`).join('')}</ol>
+ day.innerHTML=`<div class="dayhd"><span class="dno">Day ${i+1}・${d.d}（${d.w}）</span><h3>${d.name}</h3><p class="muted" style="margin:6px 0 0">${d.route}</p><div class="eat">今日必吃：${d.eat}</div>${d.map?`<div class="rhead" style="margin-top:12px">${routeMap(d.map,ROUTES[d.map])}</div><div class="rlist"><button type="button" class="rbtn" data-r="${d.map}">看每一區幾點到 ›</button></div>`:''}${(()=>{const rs=[...new Set(d.items.flatMap(x=>x[5]||[]))];return rs.length?`<div class="rlist">${rs.map(r=>`<button type="button" class="rbtn" data-r="${r}">路線地圖：${ROUTES[r].t}</button>`).join('')}</div>`:''})()}</div>
+ ${d.tip?`<div class="dtip">${d.tip}</div>`:''}<ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt,ph])=>`<li class="${m?'must':''}${tg.includes('pa')?' pa':''}${tg.includes('sb')?' q':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}${ph?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${ph}">📷 看拍照示範 ›</button></div>`:''}</div></li>`).join('')}</ol>
  <details class="alt"${d.altOpen?' open':''}><summary>${d.altT||'備案'}</summary><ul>${d.alt.map(a=>`<li>${a}</li>`).join('')}</ul></details>`;
  if(anim&&!calm.matches){day.classList.remove('pop');void day.offsetWidth;day.classList.add('pop')}
  save('day',i);
