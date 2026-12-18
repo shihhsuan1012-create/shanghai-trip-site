@@ -133,6 +133,7 @@ body.lock{overflow:hidden}
 .sn svg{width:24px;height:24px}
 .stn{font-size:17px;padding-top:2px}.stn small{display:inline-block;min-width:22px;text-align:center;border:2px solid var(--ink);border-radius:999px;font-size:12px;background:#fff;margin-right:2px}
 .sta .nt{font-size:14px;color:var(--soft)}
+.bus{border:2px solid var(--ink);border-radius:16px;padding:10px 12px;margin-top:12px;background:var(--card)}.bus.on{border-width:3px;background:#FFF1EE}.bus h4{margin:0 0 6px;font-weight:400;font-size:17px}.btimes{display:flex;flex-wrap:wrap;gap:6px}.btimes span{border:2px solid var(--ink);border-radius:10px;padding:0 8px;font-variant-numeric:tabular-nums;font-size:15px;background:#fff}.btimes .hi{background:var(--yellow)}.bus .nt{margin:6px 0 0;font-size:14px;color:var(--soft)}
 .rtip{background:#FFF4D6;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:15px;margin-top:12px}
 .pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:translateY(14px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
@@ -417,7 +418,7 @@ const DAYS=[
   tip:'<b>怎麼看：</b><span class="tag t-pa">尊享卡・免排隊</span> 照時間去就好。<span class="tag t-sb">要排隊</span> 先看 App 上的排隊時間，太久就跳過。<span class="tag t-op">可捨</span> 時間不夠先放掉。有 <b>📷 看拍照示範</b> 的可以點開看構圖。時間是估計值，排隊久就往後順延。',
   items:[
   ['10:00','抵達浦東機場，入境、領行李','6 人約 60～90 分鐘',['air']],
-  ['11:30','叫車到迪士尼附近萬怡寄行李','車程約 35 分鐘',['van']],
+  ['11:30','叫車到迪士尼附近萬怡寄行李','車程約 35 分鐘。也可以搭飯店接駁車（11:30、13:30 班，要前一天預約）',['van'],0,0,0,'pvg'],
   ['12:45','抵達迪士尼、安檢入園','日期票已訂好。跨年夜安檢可能要 15～30 分鐘。<b>入園先開 App，確認童話書場次、尊享卡要不要預約時段、煙火預留區幾點到</b>',['walk'],1],
   ['13:10','雪寶的冬日溫暖（奇妙有你歡慶團）','奇想花園。13:05 前進得了園才去，不然直接跳過',['sh','op']],
   ['13:20','聖誕搖擺舞','米奇大街。錯過的話 14:55 還有一場',['sh']],
@@ -452,7 +453,7 @@ const DAYS=[
   ['21:15','跨年煙火秀','城堡前',['sh','ph'],1,0,'fw'],
   ['21:40','小飛象','奇想花園，煙火後看排隊時間決定',['sb','op']],
   ['21:50','噴氣背包飛行器／漫威英雄總部','22:00 關園前還能排就去',['sb','op']],
-  ['22:00','回萬怡入住','散場人潮多，先問飯店有沒有接駁車',[]]],
+  ['22:00','回萬怡入住','飯店接駁車在唐老鴨停車場 5 號牌，最後一班 22:30，坐滿就開',[],0,0,0,'d2h']],
   altT:'時間不夠怎麼辦',
   alt:['先捨：旋轉蜂蜜罐、彈簧狗團團轉、漫威英雄總部，再來是唐老鴨見面會','尊享卡唯一沒排進去的是雷鳴山漂流（探險島，冬天會濕，想玩就帶雨衣）','14:15 那場巡遊不用特地看，剛好遇到再看','城堡右側面（小紅書機位）：大家看巡遊時人最少，但跟 18:15 巡遊撞，有空再拍 <button type="button" class="rbtn pbtn" data-p="side">📷 看示範</button>','世界商店在樂園外的迪士尼小鎮，也只開到 22:00。想去就 12:45 入園前先繞過去']},
  {d:'1/1',w:'五',name:'人和館、武康路、淮海中路、豫園夜景',route:'萬怡 → 逸扉寄行李 → 人和館（靜安寺）→ 武康路、安福路 → 淮海中路（TX淮海）→ 小吊梨湯（豫園）→ 豫園夜景 → 外灘 → 逸扉',eat:'人和館本幫菜（偏甜不辣）、小吊梨湯、光明邨鮮肉月餅',items:[
@@ -696,6 +697,25 @@ function openPhoto(id){const p=PH[id];if(!p)return;lastFocus=document.activeElem
  ${p.src?`<a class="rbtn psrc" href="${p.src[1]}" target="_blank" rel="noopener">${p.src[0]} ›</a>`:''}`;
  sheet.hidden=false;document.body.classList.add('lock');sbody.scrollTop=0;$('#sclose').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openPhoto(b.dataset.p)});
+/* ---------- 萬怡接駁車 ---------- */
+const BUS=[
+ {k:'pvg',h:'浦東機場 → 酒店',t:['05:20','07:40','09:50','11:30','13:30','15:30','17:00','18:50','19:50','20:50','21:50','22:50'],hi:['11:30','13:30'],n:'要在前一天 22:30 前跟飯店預約，準時發車不等人。6 個人加大行李，搭不上或位子不夠就照原計畫叫六座商務車'},
+ {k:'h2d',h:'酒店 → 迪士尼停車場',t:['05:50','06:30','07:00','07:15','07:30','07:45','08:00','08:15','08:30','09:00','09:15','09:30','09:50','10:40','12:40','14:40','16:10','17:00','18:00','19:00'],hi:['12:40'],n:''},
+ {k:'d2h',h:'迪士尼 → 酒店',t:['14:00','16:00','17:15','18:30','19:30','20:00','20:30','21:00','21:30','22:00','22:30'],hi:['22:00','22:30'],n:'在唐老鴨停車場 5 號牌上車。20:30～22:00 這幾班坐滿就開，跨年夜散場人多，可能要等下一班，最後一班 22:30'},
+ {k:'h2p',h:'酒店 → 浦東機場',t:['04:40','07:00','09:00','10:40','12:40','14:40','16:10','18:05','19:10','20:10','21:10','22:10'],hi:[],n:'09:00、10:40、12:40、14:40、16:10 會先停迪士尼'},
+ {k:'bund',h:'酒店 → 外灘（市區班車）',t:['10:10','11:40','13:40','17:40'],hi:[],n:'10:10 這班會先停康新公路地鐵站。外灘回酒店：11:10、12:20、14:30、18:30'},
+ {k:'hq',h:'酒店 → 虹橋機場 T2・虹橋火車站',t:['09:35','11:40','13:10','14:10','16:10','18:10','19:40'],hi:[],n:'我們回程是 1/3 從外灘出發，用不到'},
+ {k:'mt',h:'酒店 → 康新公路地鐵站（11 號線 2 號口）',t:['08:10','09:35','10:10','18:00'],hi:[],n:''}
+];
+function openBus(focus){lastFocus=document.activeElement;
+ sbody.innerHTML=`<p class="muted" style="margin:6px 0 0">上海迪士尼萬怡酒店</p><h3 id="stitle" style="font-size:24px">接駁車時刻表</h3>
+ <p class="how"><b>重點</b>12/31 會用到的兩段：中午從浦東機場到飯店，晚上從迪士尼回飯店。標黃色的是跟我們行程最接近的班次。</p>
+ ${BUS.map(b=>`<div class="bus${b.k===focus?' on':''}" id="bus-${b.k}"><h4>${b.h}</h4><div class="btimes">${b.t.map(x=>`<span class="${b.hi.includes(x)?'hi':''}">${x}</span>`).join('')}</div>${b.n?`<p class="nt">${b.n}</p>`:''}</div>`).join('')}
+ <p class="rtip">時刻表適用 2026/7/3 起，飯店會依營運狀況調整，位子有限要先預約。出發前請跟櫃台確認，或打飯店電話 5150 9988 分機 6609。</p>`;
+ sheet.hidden=false;document.body.classList.add('lock');sbody.scrollTop=0;
+ $('#sclose').focus({preventScroll:true});const bx=$('.sbox');bx.scrollTop=0;const f=focus&&$('#bus-'+focus);if(f)bx.scrollTop=f.offsetTop-70}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bus]');if(b)openBus(b.dataset.bus)});
+
 
 const tabs=$('#tabs'),day=$('#day');
 tabs.innerHTML=DAYS.map((d,i)=>`<button class="tab" role="tab" id="tab${i}" aria-controls="day" data-i="${i}"><b>${d.d}</b><small>Day ${i+1}・${d.w}</small></button>`).join('');
@@ -704,7 +724,7 @@ function showDay(i,anim){
  tabs.querySelectorAll('.tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
  day.setAttribute('aria-labelledby','tab'+i);
  day.innerHTML=`<div class="dayhd"><span class="dno">Day ${i+1}・${d.d}（${d.w}）</span><h3>${d.name}</h3><p class="muted" style="margin:6px 0 0">${d.route}</p><div class="eat">今日必吃：${d.eat}</div>${d.map?`<div class="rhead" style="margin-top:12px">${routeMap(d.map,ROUTES[d.map])}</div><div class="rlist"><button type="button" class="rbtn" data-r="${d.map}">看每一區幾點到 ›</button></div>`:''}${(()=>{const rs=[...new Set(d.items.flatMap(x=>x[5]||[]))];return rs.length?`<div class="rlist">${rs.map(r=>`<button type="button" class="rbtn" data-r="${r}">路線地圖：${ROUTES[r].t}</button>`).join('')}</div>`:''})()}</div>
- ${d.tip?`<div class="dtip">${d.tip}</div>`:''}<ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt,ph])=>`<li class="${m?'must':''}${tg.includes('pa')?' pa':''}${tg.includes('sb')?' q':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}${ph?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${ph}">📷 看拍照示範 ›</button></div>`:''}</div></li>`).join('')}</ol>
+ ${d.tip?`<div class="dtip">${d.tip}</div>`:''}<ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt,ph,bus])=>`<li class="${m?'must':''}${tg.includes('pa')?' pa':''}${tg.includes('sb')?' q':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}${ph?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${ph}">📷 看拍照示範 ›</button></div>`:''}${bus?`<div class="rbtns"><button type="button" class="rbtn" data-bus="${bus}">看飯店接駁車時刻 ›</button></div>`:''}</div></li>`).join('')}</ol>
  <details class="alt"${d.altOpen?' open':''}><summary>${d.altT||'備案'}</summary><ul>${d.alt.map(a=>`<li>${a}</li>`).join('')}</ul></details>`;
  if(anim&&!calm.matches){day.classList.remove('pop');void day.offsetWidth;day.classList.add('pop')}
  save('day',i);
