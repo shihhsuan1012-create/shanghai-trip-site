@@ -361,7 +361,7 @@ footer{text-align:center;padding:32px 16px 48px;color:var(--soft);font-size:14px
   <ul class="lst settle" id="stt"></ul>
   <div class="row" style="margin-top:12px"><button class="btn ghost" id="cp" type="button">複製結算給大家</button></div>
  </div>
- <div class="card" style="margin-top:16px"><h3>明細</h3><ul class="lst" id="exl"></ul><div class="row" style="margin-top:12px"><button class="btn ghost" id="xtab" type="button">複製明細表格</button><button class="btn ghost" id="xcsv" type="button">下載 Excel 檔（CSV）</button></div><p class="muted" style="margin:8px 0 0">複製後貼到 Excel、Google 試算表或 LINE 都可以。表格裡有每筆明細、每個人分攤多少和最後轉帳。在 Claude 連結裡不能下載，請用 GitHub 網站下載，或用「複製明細表格」。</p></div>
+ <div class="card" style="margin-top:16px"><h3>明細</h3><ul class="lst" id="exl"></ul><div class="row" style="margin-top:12px"><button class="btn ghost" id="xtab" type="button">複製明細表格</button><button class="btn ghost" id="xcsv" type="button">下載 Excel 檔（CSV）</button></div><p class="muted" style="margin:8px 0 0">複製後貼到 Excel、Google 試算表或 LINE 都可以。表格裡有每筆明細、每個人分攤多少和最後轉帳。如果下載沒反應，就改用「複製明細表格」。</p></div>
 </div></section>
 
 <section><div class="wrap">
@@ -889,8 +889,10 @@ function expRows(){const head=['#','項目','誰付的','金額（人民幣）',
 $('#xtab').addEventListener('click',async()=>{if(!exp.length){toast('還沒有明細可以匯出');return}
  const txt=expRows().map(r=>r.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n');
  try{await navigator.clipboard.writeText(txt);toast('已複製表格，貼到 Excel 或 Google 試算表就會自動分欄')}catch(err){toast('這裡不能複製，請改用下載')}});
-$('#xcsv').addEventListener('click',()=>{if(!exp.length){toast('還沒有明細可以匯出');return}
+let dl=null;try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
+$('#xcsv').addEventListener('click',async()=>{if(!exp.length){toast('還沒有明細可以匯出');return}
  const csv='\ufeff'+expRows().map(r=>r.map(c=>{c=String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\r\n');
+ if(dl){try{await dl.save({filename:'上海跨年分帳明細.csv',data:csv});toast('已下載，用 Excel 或 Google 試算表打開')}catch(err){toast('沒有下載，可以改用「複製明細表格」')}return}
  try{const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='上海跨年分帳明細.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('已下載，用 Excel 或 Google 試算表打開')}catch(err){toast('這裡不能下載，請改用「複製表格」')}});
 
 $('#cp').addEventListener('click',async()=>{const {b}=balances(),st=settle(b),tot=exp.reduce((s,x)=>s+x.a,0);
