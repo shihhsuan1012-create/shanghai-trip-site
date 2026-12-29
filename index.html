@@ -430,28 +430,32 @@ $('#fl').innerHTML=FL.map(f=>`<article class="card ${f.cls}">
 const T={car:['叫車','t-car'],car2:['兩台車','t-car'],van:['六座商務車','t-van'],walk:['步行','t-walk'],air:['飛機','t-air'],book:['要訂位','t-book'],ok:['已訂好','t-walk'],pa:['尊享卡・免排隊','t-pa'],sb:['要排隊・太久就跳過','t-sb'],sh:['表演','t-sh'],fd:['吃','t-fd'],bu:['買','t-bu'],ph:['拍照','t-ph'],op:['可捨','t-op']};
 const DAYS=[
  {d:'12/31',w:'四',name:'迪士尼跨年',map:'dis',route:'浦東機場 → 萬怡寄行李 → 米奇大街 → 明日世界 → 玩具總動員 → 夢幻世界 → 瘋狂動物城 → 奇想花園夜間秀 → 探險島 → 寶藏灣 → 萬怡',eat:'小熊維尼牛肉蘑菇三明治、手撕豬肉米奇手包、皮諾丘烤牛肉披薩、岩鹽焦糖華夫餅、瓜爪冰棍',
-  tip:'<b>怎麼看：</b><span class="tag t-pa">尊享卡・免排隊</span> 照時間去就好。<span class="tag t-sb">要排隊</span> 先看 App 上的排隊時間，太久就跳過。<span class="tag t-op">可捨</span> 時間不夠先放掉。有 <b>📷 看拍照示範</b> 的可以點開看構圖，<b>📍 看預留區位置</b> 可以點開看尊享卡觀賞區。時間是估計值，排隊久就往後順延。',
+  tip:'<b>怎麼看：</b><span class="tag t-pa">尊享卡・免排隊</span> 照時間去就好。<span class="tag t-sb">要排隊</span> 先看 App 上的排隊時間，太久就跳過。<span class="tag t-op">可捨</span> 時間不夠先放掉。有 <b>📷 看拍照示範</b> 的可以點開看構圖，<b>📍 看預留區位置</b>、<b>🗺️ 看巡遊路線</b> 也可以點開。時間是估計值，排隊久就往後順延。',
   items:[
   ['10:00','抵達浦東機場，入境、領行李','6 人約 60～90 分鐘',['air']],
   ['11:30','叫車到迪士尼附近萬怡寄行李','車程約 35 分鐘。也可以搭飯店接駁車（11:30、13:30 班，要前一天預約）',['van'],0,0,0,'pvg'],
-  ['12:45','抵達迪士尼、安檢入園','日期票已訂好。跨年夜安檢可能要 15～30 分鐘。<b>入園先開 App，確認表演場次、「我的行程」裡每項尊享卡幾點開始能用、夜間秀預留區幾點入場</b>',['walk'],1,0,0,0,'d2'],
-  ['13:30','到華特迪士尼大劇院排隊','童話書不在尊享卡套裝裡，要一般排隊。早點入園就早點排',['sb']],
-  ['14:00','米奇妙游童話書','華特迪士尼大劇院，約 28 分鐘。排不進去就改看 15:10 那場',['sh'],1],
+  ['12:45','抵達迪士尼、安檢入園','日期票已訂好。跨年夜安檢可能要 15～30 分鐘。<b>① 全員入園後馬上抽童話書：</b>App 首頁「游玩」→「预约等候卡」→ 選「米奇妙游童话书」→ 掃 6 個人的門票 QR code → 選 14:00 前後的時段。免費，數量有限，先搶先得；當天不一定有開放。<b>② 再確認表演場次、「我的行程」裡每項尊享卡幾點開始能用、夜間秀預留區幾點入場</b>',['walk'],1,0,0,0,'d2'],
+  ['13:10','雪寶的冬日溫暖（奇妙有你歡慶團）','奇想花園，城堡前。13:05 前進得了園才去，不然直接跳過',['sh','op']],
+  ['13:20','聖誕搖擺舞','米奇大街。看一小段，13:30 就去排隊',['sh','op']],
+  ['13:30','到華特迪士尼大劇院排隊','童話書不在尊享卡套裝裡。有抽到預約等候卡：照卡上時段，走「预约等候卡入口」。當天沒開放抽卡：直接一般排隊。有開放但沒抽到：這場就排不了，先去玩明日世界',['sb']],
+  ['14:00','米奇妙游童話書','華特迪士尼大劇院，約 28 分鐘。排不進去可以改看 15:10 那場',['sh'],1],
   ['14:30','米奇大街拍照','甜心商店、餅餅甜品屋、Olu 和托尼互動點對面的櫥窗，三個點快速拍',['ph'],0,0,'mainst'],
   ['14:40','正對城堡的欄杆轉角','約 5 分鐘。奇想花園湖邊，比較不會拍到路人',['ph'],0,0,'rail'],
   ['14:45','創極速光輪','明日世界。下午先玩，晚上就不用橫跨園區',['pa','ph'],1,0,'tron'],
   ['15:10','巴斯光年星際營救','明日世界，在創極速光輪旁邊',['pa'],1],
-  ['15:35','米奇童話專列（15:45 場）','在明日世界往玩具總動員的路上看。尊享卡的預留區是 12:15 首場，那時還沒到；這場先在一般區看，除非客服同意改場',['sh'],0,0,0,0,0,'zparade'],
+  ['15:25','噴氣背包飛行器、漫威英雄總部','明日世界。15:35 前玩得到才去，不然跳過',['sb','op']],
+  ['15:35','米奇童話專列（15:45 出發）','往玩具總動員走，在起點附近看，看完直接進玩具總動員。12:15 首場的預留區趕不上，這場在路邊看',['sh'],0,0,0,0,0,'rtrain'],
   ['16:05','胡迪牛仔嘉年華','玩具總動員園區。入口的巨型玩具也可以順便拍。排隊超過 15 分鐘就跳過',['sb','ph'],0,0,'toy'],
+  ['16:20','彈簧狗團團轉','玩具總動員。排隊超過 10 分鐘就跳過',['sb','op']],
   ['16:25','岩鹽焦糖華夫餅','胡迪牛仔嘉年華對面',['fd']],
   ['16:35','愛麗絲茶話會＋城堡拱門剪影','約 10 分鐘，快速拍完就走。12/31 上海約 17:00 日落，這段是一天最美的光',['ph'],0,0,'alice'],
   ['16:45','皮諾丘鄉村廚房：烤牛肉披薩','夢幻世界，晚餐。趁人少先吃，晚上不再回夢幻世界',['fd']],
   ['17:10','皮諾丘對面的城堡平台','IG 影片的機位，吃完就在旁邊；日落後的藍調時刻，約 10 分鐘',['ph'],0,0,'deck'],
   ['17:20','七個小矮人礦山車','夢幻世界',['pa'],1],
   ['17:35','晶彩奇航','夢幻世界，坐船約 10 分鐘',['pa'],1],
-  ['17:55','小飛俠天空奇遇','夢幻世界。來不及就先去看巡遊，21:20 再回來補',['pa'],1],
-  ['18:15','迪士尼奇幻冬日巡遊（夜場）','跟童話專列是不同的巡遊，不在尊享卡裡，一般區看。在夢幻世界的巡遊路線旁找位置，看完就去瘋狂動物城',['sh','ph'],1,0,'parade'],
-  ['18:35','瘋狂動物城：熱力追蹤','',['pa','ph'],1,0,'zpd'],
+  ['17:55','小飛俠天空奇遇','夢幻世界。來不及就先去動物城，21:20 再回來補',['pa'],1],
+  ['18:15','瘋狂動物城：熱力追蹤','巡遊 18:15 從玩具總動員出發，要約 30 分鐘才走到這附近，先玩這個',['pa','ph'],1,0,'zpd'],
+  ['18:35','迪士尼奇幻冬日巡遊（18:15 出發）','在夢幻世界、寶藏灣交界的巡遊尾段等，估計 18:45～18:55 經過。不在尊享卡裡，路邊看',['sh','ph'],1,0,'parade',0,0,'rwinter'],
   ['18:55','瓜爪冰棍、芙芙時裝店','瘋狂動物城，頭飾、服裝、徽章（推測是你說的露露精品店）。19:15 前離開，走去奇想花園',['fd','bu']],
   ['19:30','到夜間秀預留區','奇想花園。開演前 30 分鐘到，實際入場時間和入口看 App「我的行程」',['pa'],1,0,0,0,0,'zshow'],
   ['20:00','跨年夜間秀：點亮新一年＋10 歲生日特別歡慶','城堡前，第一場。當天的「奇夢之光幻影秀」換成這個，時間以 App 為準。有沒有煙火官網沒寫',['sh','ph'],1,0,'fw'],
@@ -459,10 +463,11 @@ const DAYS=[
   ['20:50','花栗鼠小廚：香脆榛子醬可頌','探險島。小吃攤晚上可能提早收，有開就買',['fd','op']],
   ['20:55','加勒比海盜：沉落寶藏之戰','寶藏灣。這時大家在等 21:15 第二場夜間秀',['pa','ph'],1,0,'ship'],
   ['21:15','迪士尼簽名徽章（寶藏灣店）','加勒比海盜斜對面的商店',['bu'],1],
-  ['21:20','補坐還沒用到的尊享卡，或慢慢離園','例如小飛俠、晶彩奇航，夢幻世界就在寶藏灣旁邊。都坐完了就離園',['op']],
+  ['21:20','補坐還沒用到的尊享卡','例如小飛俠、晶彩奇航，夢幻世界就在寶藏灣旁邊。都坐完了就跳過',['op']],
+  ['21:40','小飛象','奇想花園，離園順路。22:00 關園前還能排就去',['sb','op']],
   ['22:00','回萬怡入住','飯店接駁車在唐老鴨停車場 5 號牌，最後一班 22:30，坐滿就開',[],0,0,0,'d2h']],
   altT:'時間不夠怎麼辦',
-  alt:['尊享卡套裝的 8 項設施都排進去了。雷鳴山漂流 12/31 維修不開，問客服能不能換別的項目','來不及時：尊享卡的設施可以晚點再坐（到設施關閉前都能用），先捨胡迪、芙芙時裝店','這版沒排、有空再去：唐老鴨見面會、彈簧狗團團轉、小熊維尼歷險記、旋轉蜂蜜罐、小飛象、噴氣背包飛行器、漫威英雄總部','13:10 雪寶的冬日溫暖、13:20 聖誕搖擺舞：早入園、又不影響排童話書才看','14:15 那場巡遊不用特地看，剛好遇到再看','城堡右側面（小紅書機位）：大家看巡遊時人最少，但跟 18:15 巡遊撞，有空再拍 <button type="button" class="rbtn pbtn" data-p="side">📷 看示範</button>','剛吃完披薩，維尼美食鋪的牛肉蘑菇三明治、手撕豬肉米奇手包可以不買','世界商店在樂園外的迪士尼小鎮，也只開到 22:00。想去就 12:45 入園前先繞過去']},
+  alt:['尊享卡套裝的 8 項設施都排進去了。雷鳴山漂流 12/31 維修不開，問客服能不能換別的項目','來不及時：尊享卡的設施可以晚點再坐（到設施關閉前都能用），先捨標「可捨」的，再捨胡迪、芙芙時裝店','這版沒排、有空再去：唐老鴨見面會、小熊維尼歷險記、旋轉蜂蜜罐','14:15 那場巡遊不用特地看，剛好遇到再看','城堡右側面（小紅書機位）：大家看巡遊時人最少，但跟巡遊時間撞，有空再拍 <button type="button" class="rbtn pbtn" data-p="side">📷 看示範</button>','剛吃完披薩，維尼美食鋪的牛肉蘑菇三明治、手撕豬肉米奇手包可以不買','世界商店在樂園外的迪士尼小鎮，也只開到 22:00。想去就 12:45 入園前先繞過去']},
  {d:'1/1',w:'五',name:'人和館、武康路、淮海中路、豫園夜景',route:'萬怡 → 逸扉寄行李 → 人和館（靜安寺）→ 武康路、安福路 → 淮海中路（TX淮海）→ 小吊梨湯（豫園）→ 豫園夜景 → 外灘 → 逸扉',eat:'人和館本幫菜（偏甜不辣）、小吊梨湯、光明邨鮮肉月餅',items:[
   ['09:00','萬怡退房，到逸扉寄行李','約 50 分鐘。今天中途不回飯店：寄行李時問能不能先辦入住，晚上直接拿房卡',['van']],
   ['10:15','前往人和館靜安寺店','約 25～30 分鐘（連假抓寬一點）',['car2'],0,0,0,0,'rh'],
@@ -508,11 +513,11 @@ const K_ICON={must:['i-star','#F2A497','必逛'],food:['i-food','#F6D27A','美�
 const ROUTES={
  dis:{t:'迪士尼環狀路線',w:'12/31 12:45～22:00',c:'#F2A497',nl:1,a:'米奇大街（入口）',b:'寶藏灣',d:'順時針繞一圈，中間到城堡前看 20:00 夜間秀',
   how:'從米奇大街進去先往左走：明日世界 → 玩具總動員 → 夢幻世界 → 瘋狂動物城，再到城堡前的奇想花園看 20:00 夜間秀。看完往右走：探險島 → 寶藏灣，然後離園。',
-  s:[['米奇大街','must',1,'13:30～14:45 童話書、拍照'],
-   ['明日世界','must',1,'14:45～15:35 創極速光輪、巴斯光年，15:45 米奇童話專列'],
-   ['玩具總動員','must',0,'16:05～16:35 胡迪、華夫餅'],
-   ['夢幻世界','must',1,'16:35～18:35 愛麗絲、皮諾丘披薩晚餐、城堡平台、礦山車、晶彩奇航、小飛俠、冬日巡遊'],
-   ['瘋狂動物城','must',1,'18:35～19:15 熱力追蹤、瓜爪冰棍、芙芙時裝店'],
+  s:[['米奇大街','must',1,'12:45～14:45 抽童話書等候卡、雪寶、搖擺舞、童話書、拍照'],
+   ['明日世界','must',1,'14:45～15:35 創極速光輪、巴斯光年（可捨：噴氣背包、漫威）'],
+   ['玩具總動員','must',0,'15:35～16:35 米奇童話專列、胡迪、華夫餅（可捨：彈簧狗）'],
+   ['夢幻世界','must',1,'16:35～18:15 愛麗絲、皮諾丘披薩晚餐、城堡平台、礦山車、晶彩奇航、小飛俠'],
+   ['瘋狂動物城','must',1,'18:15～19:15 熱力追蹤、冬日巡遊（尾段）、瓜爪冰棍、芙芙時裝店'],
    ['奇想花園（城堡前）','must',1,'19:30 到預留區，20:00 跨年夜間秀'],
    ['探險島','must',1,'20:30～20:55 飛越地平線、花栗鼠可頌'],
    ['寶藏灣','must',1,'20:55～21:20 加勒比海盜、簽名徽章']],
@@ -661,6 +666,7 @@ const WATER=y=>`<rect y="${y}" width="300" height="${200-y}" fill="#A8D3E6"/><pa
 const XT=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="${2.5/s}" stroke-linejoin="round"><path d="M0-90l24 40h-12l20 34h-14l22 36h-80l22-36h-14l20-34h-12z" fill="#B9DAA5"/><rect x="-6" y="20" width="12" height="12" fill="#C9A27A"/><path d="M0-102l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z" fill="#F6D27A"/></g>`;
 const PLUSH=(x,y,r)=>`<g stroke="${INK}" stroke-width="2.5"><circle cx="${x-r*.7}" cy="${y-r*.8}" r="${r*.35}" fill="#FBD3E0"/><circle cx="${x+r*.7}" cy="${y-r*.8}" r="${r*.35}" fill="#FBD3E0"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/></g>`;
 const BURST=(x,y,r,c)=>`<g stroke="${c}" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const q=a*Math.PI/180;return `<path d="M${x+Math.cos(q)*r*.35} ${y+Math.sin(q)*r*.35}L${x+Math.cos(q)*r} ${y+Math.sin(q)*r}"/>`}).join('')}</g>`;
+const PRT=(t,mx,my)=>{const d='M34 62Q20 130 84 148T206 150Q276 140 266 84Q256 38 176 34';return `<rect width="300" height="200" fill="#E9F3D9"/><ellipse cx="150" cy="94" rx="50" ry="28" fill="#A8D3E6" stroke="${INK}" stroke-width="2"/>${CAS(128,58,.22)}<path d="${d}" fill="none" stroke="${INK}" stroke-width="17" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F2A497" stroke-width="3" stroke-dasharray="6 6"/><path d="M190 26l-14 8 14 8" fill="none" stroke="#D9534F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${[[34,62],[70,143],[150,154],[266,84],[176,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#F6D27A" stroke="${INK}" stroke-width="2"/>`).join('')}${TX(8,30,'玩具總動員','start')}${TX(8,46,'起點 '+t[0],'start')}${TX(62,174,'明日世界')}${TX(62,189,'約 '+t[1])}${TX(152,178,'城堡前')}${TX(152,193,'約 '+t[2])}${TX(252,94,'寶藏灣','end')}${TX(252,109,'約 '+t[3],'end')}${TX(164,16,'夢幻世界旁・終點 約 '+t[4])}<g stroke="${INK}" stroke-width="2.5"><circle cx="${mx+16}" cy="${my+16}" r="12" fill="#F2A497"/></g><text x="${mx+16}" y="${my+21}" text-anchor="middle" style="font-size:14px;fill:#3E3A39">M</text>`};
 const SKETCH={
  shop:()=>`<rect width="300" height="200" fill="#FFEFD2"/>${XT(80,160,1.2)}<g stroke="${INK}" stroke-width="2.5"><rect x="160" y="90" width="110" height="80" fill="#F2A497"/><path d="M155 90h120l-8-22H163z" fill="#fff"/><path d="M175 68v22M195 68v22M215 68v22M235 68v22M255 68v22"/></g>${PP(140,190,1.1)}${TX(150,22,'室內偏黃：拍 RAW，事後把色溫調冷')}`,
  tower:()=>`<rect width="300" height="200" fill="#FFF4E8"/>${PLUSH(195,170,22)}${PLUSH(160,170,20)}${PLUSH(230,170,20)}${PLUSH(178,128,19)}${PLUSH(214,128,19)}${PLUSH(196,88,18)}${PP(95,192,1)}${CAM(255,30,135,'站高一點往下拍',230,22)}`,
@@ -675,7 +681,8 @@ const SKETCH={
  ship:()=>`<rect width="300" height="200" fill="${NIGHT}"/>${WATER(150)}<g stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path d="M40 110h220l-30 50H70z" fill="#8C6A4A"/><path d="M110 110V30M190 110V40" /><path d="M112 36l50 20-50 20z M192 46l40 16-40 16z" fill="#fff"/></g>${[80,120,160,200].map(x=>`<circle cx="${x}" cy="128" r="5" fill="#F6D27A" stroke="${INK}" stroke-width="2"/>`).join('')}${TX(150,190,'站碼頭邊，拍船身側面')}`,
  tron:()=>`<rect width="300" height="200" fill="#1F2740"/><path d="M-10 70Q150-10 310 70" fill="none" stroke="#7FE0FF" stroke-width="14" stroke-linecap="round"/><path d="M-10 70Q150-10 310 70" fill="none" stroke="#fff" stroke-width="3"/>${PP(150,170,1.5,INK)}${CAM(150,192,-90,'')}${TX(230,186,'手機貼地往上拍')}${TX(150,110,'拍成藍光剪影')}`,
  fw:()=>`<rect width="300" height="200" fill="#26304D"/>${BURST(80,50,40,'#F2A497')}${BURST(220,40,34,'#F6D27A')}${BURST(150,24,22,'#A8D3E6')}${CAS(100,118,.52,'#F6D27A')}${TX(150,112,'城堡放畫面下方三分之一')}`,
- zparade:()=>`<rect width="300" height="200" fill="#E9F3D9"/>${CAS(196,10,.42)}<path d="M24 40Q30 150 120 158T290 128" fill="none" stroke="${INK}" stroke-width="25" stroke-linecap="round"/><path d="M24 40Q30 150 120 158T290 128" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M24 40Q30 150 120 158T290 128" fill="none" stroke="#F2A497" stroke-width="3" stroke-dasharray="6 7"/><g stroke="${INK}" stroke-width="2.5"><rect x="74" y="98" width="66" height="32" rx="8" fill="#F6D27A"/><rect x="200" y="100" width="62" height="26" rx="8" fill="#F6D27A"/></g>${TX(107,118,'預留區？')}${TX(231,117,'或這裡？')}${TX(48,24,'玩具總動員（起點）','start')}${TX(107,88,'明日世界・噴氣背包')}${TX(150,192,'粉紅虛線：巡遊路線')}`,
+ rtrain:()=>PRT(['15:45','15:55','16:05','16:15','16:25'],54,64),
+ rwinter:()=>PRT(['18:15','18:25','18:35','18:45','18:55'],186,42),
  zshow:()=>`<rect width="300" height="200" fill="#E9F3D9"/><ellipse cx="150" cy="92" rx="140" ry="24" fill="#A8D3E6" stroke="${INK}" stroke-width="2.5"/>${CAS(108,4,.44)}<path d="M150 200V160" stroke="#fff" stroke-width="34"/><rect x="92" y="124" width="116" height="34" rx="10" fill="#F6D27A" stroke="${INK}" stroke-width="2.5"/>${TX(150,146,'預留區（大概位置）')}${TX(50,146,'奇想花園')}${TX(252,146,'一般觀賞區')}${TX(150,186,'從米奇大街走過來')}`,
  side:()=>`<rect width="300" height="200" fill="#DDEFF7"/>${CAS(130,18,.66)}${LAMP(70,196,120)}${PP(110,196,1)}${TX(80,30,'人少時拍城堡側面加路燈')}`
 };
@@ -690,21 +697,22 @@ const PH={
  alice:{t:'愛麗絲茶話會＋城堡拱門剪影',w:'12/31 16:35・城堡後方・日落前',src:XHS,s:[
   ['愛麗絲茶話會','teacup','在愛麗絲夢遊仙境迷宮裡。坐在茶壺旁邊，攝影的人蹲低往上拍，背景的城堡會變很大。'],
   ['城堡拱門剪影','arch','穿過城堡的拱門走道，人站拱門正中間，對著夕陽天空拍成剪影，吊燈放在畫面正上方。']],tip:'12/31 上海大約 17:00 日落，16:35～17:00 是一天最美的光。'},
- zpd:{t:'動物城警察局（ZPD）門口',w:'12/31 18:35・瘋狂動物城',src:0,s:[['ZPD 正門','zpd','戴茱蒂或尼克帽，站正門中間，拍全身加上招牌。']]},
- parade:{t:'冬日巡遊夜場',w:'12/31 18:15・巡遊路線旁',src:0,s:[['夜間花車','parade','手機開人像或夜景模式，花車經過時連拍，比單張好抓到表情。']]},
+ zpd:{t:'動物城警察局（ZPD）門口',w:'12/31 18:15・瘋狂動物城',src:0,s:[['ZPD 正門','zpd','戴茱蒂或尼克帽，站正門中間，拍全身加上招牌。']]},
+ parade:{t:'冬日巡遊夜場',w:'12/31 約 18:45・巡遊路線尾段',src:0,s:[['夜間花車','parade','手機開人像或夜景模式，花車經過時連拍，比單張好抓到表情。']]},
  deck:{t:'皮諾丘對面的城堡平台',w:'12/31 17:10・夢幻世界・約 10 分鐘',src:IG,s:[['木平台城堡機位','deck','走進皮諾丘鄉村廚房對面的小房子，搭電梯按 1 樓，出來往左走，是一片有遮陽傘桌椅的木平台。站在有路燈的木欄杆前，城堡就在背後山石上方。原影片擺米奇手勢、單腳抬起。']],tip:'晚上城堡亮燈，一樣好拍。'},
  ship:{t:'寶藏灣的海盜船',w:'12/31 20:55・寶藏灣',src:0,s:[['海盜船','ship','站在碼頭邊拍船身側面，晚上船上有燈光。']]},
  tron:{t:'創極速光輪發光頂棚',w:'12/31 14:45・明日世界',src:0,s:[['藍光剪影','tron','人站在頂棚下方，攝影的人把手機貼近地面往上拍，拍出頂棚的弧線。']],tip:'下午頂棚還沒發光，拍不到示範圖的藍光剪影。想拍的話，晚上離園前有空再繞過來。'},
  fw:{t:'跨年夜間秀',w:'12/31 20:00・城堡前',src:0,s:[['城堡夜間秀','fw','先把手機固定好、直拍，城堡放在畫面下方三分之一。開場前就開始錄影，事後再截圖。']]},
- side:{t:'城堡右側面',w:'巡遊時段・有空再拍',src:XHS,s:[['城堡側面','side','大家去看花車的時候這裡人最少，可以拍城堡側面加路燈。']],tip:'跟 18:15 巡遊時間撞，所以沒排進時間表。'},
- zparade:{z:1,t:'米奇童話專列預留區',w:'尊享卡 11 項套裝 A・首場 12:15',s:[['大概在這裡','zparade','網友整理：在明日世界的噴氣背包附近，或城堡旁的指定區域。官方沒有公開確切位置，以 App「我的行程」和現場工作人員為準。']],tip:'<b>12:15 首場你們還沒到。</b>15:45 這場要客服同意改場，才能用預留區。不能改就提早 15～20 分鐘，在明日世界的巡遊路線旁找位置。巡遊從玩具總動員旁出發，經明日世界、城堡前，走到寶藏灣附近。',src:['看尊享卡官方說明','https://www.shanghaidisneyresort.com/zh-cn/experience/tour/vip-premier-access']},
+ side:{t:'城堡右側面',w:'巡遊時段・有空再拍',src:XHS,s:[['城堡側面','side','大家去看花車的時候這裡人最少，可以拍城堡側面加路燈。']],tip:'跟巡遊時間撞，所以沒排進時間表。'},
+ rtrain:{z:2,t:'米奇童話專列路線',w:'12/31 15:45 出發・圖上 M 是建議位置',s:[['邊看邊移動','rtrain','15:35 從明日世界往玩具總動員走，迎著花車走就好。在起點附近看完整列，花車往明日世界開走後，直接進玩具總動員玩胡迪。']],tip:'不要跟著花車走，會離玩具總動員越來越遠。各點時間是照「出發後約 10、20、30 分鐘」估的，現場可能差 5～10 分鐘。',src:['看巡遊路線資料來源','https://travelnews.qunar.com/qa_strategy/shanghai-disney-winter-parade-travel-guide']},
+ rwinter:{z:2,t:'奇幻冬日巡遊路線',w:'12/31 18:15 出發・圖上 M 是建議位置',s:[['在尾段等最順','rwinter','18:15 先玩熱力追蹤，18:35 走到夢幻世界和寶藏灣交界的路邊，估計 18:45～18:55 經過。看完回動物城逛芙芙，再去奇想花園。']],tip:'想早點看的話，可以往寶藏灣方向迎著花車走。各點時間是估的，18:35 先到比較保險；當天路線以 App 地圖為準。',src:['看巡遊路線資料來源','https://travelnews.qunar.com/qa_strategy/shanghai-disney-winter-parade-travel-guide']},
  zshow:{z:1,t:'夜間秀（煙火）預留區',w:'12/31 19:30 到・20:00 第一場',s:[['大概在這裡','zshow','網友整理：在奇想花園，正對城堡的前方區域，當天由工作人員圍出來。到了出示 App 裡的尊享卡 QR code。官方沒有公開確切位置和入口，以 App「我的行程」和現場為準。']],tip:'客服說「奇夢之光幻影秀」當天換成「點亮新一年」，跟 10 歲生日特別歡慶一起演，時間參考 20:00。入園後先看 App 的入場時間，如果比 19:30 早就提早過去。',src:['看夜間秀官方說明','https://www.shanghaidisneyresort.com/zh-cn/experience/entertainment/a-nighttime-celebration']}
 };
 function openPhoto(id){const p=PH[id];if(!p)return;lastFocus=document.activeElement;
- sbody.innerHTML=`<p class="muted" style="margin:6px 0 0">${p.w}</p><h3 id="stitle" style="font-size:24px">${p.z?'📍':'📷'} ${p.t}</h3>
+ sbody.innerHTML=`<p class="muted" style="margin:6px 0 0">${p.w}</p><h3 id="stitle" style="font-size:24px">${p.z===2?'🗺️':p.z?'📍':'📷'} ${p.t}</h3>
  ${p.s.map(([n,k,how])=>`<div class="shot">${SKETCH[k]?`<svg class="psk" viewBox="0 0 300 200" role="img" aria-label="${n} ${p.z?'位置':'構圖'}示意">${SKETCH[k]()}${p.z?'':`<g fill="none" stroke="${INK}" stroke-width="1.2" stroke-dasharray="4 5" opacity=".3"><path d="M100 0V200M200 0V200M0 67H300M0 133H300"/></g>`}</svg>`:''}<h4>${n}</h4><p>${how}</p></div>`).join('')}
  ${p.tip?`<p class="rtip">${p.tip}</p>`:''}
- <p class="muted" style="margin:12px 0 0;font-size:13px">${p.z?'位置圖是示意，不照比例。':`示範圖是構圖示意（虛線是三等分線）。${p.src?'實際畫面請看原 PO：':'這個機位是園區常見拍法。'}`}</p>
+ <p class="muted" style="margin:12px 0 0;font-size:13px">${p.z===2?'路線圖是示意，不照比例，整理自網友資料。':p.z?'位置圖是示意，不照比例。':`示範圖是構圖示意（虛線是三等分線）。${p.src?'實際畫面請看原 PO：':'這個機位是園區常見拍法。'}`}</p>
  ${p.src?`<a class="rbtn psrc" href="${p.src[1]}" target="_blank" rel="noopener">${p.src[0]} ›</a>`:''}`;
  sheet.hidden=false;document.body.classList.add('lock');sbody.scrollTop=0;$('#sclose').focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openPhoto(b.dataset.p)});
@@ -774,7 +782,7 @@ function showDay(i,anim){
  tabs.querySelectorAll('.tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
  day.setAttribute('aria-labelledby','tab'+i);
  day.innerHTML=`<div class="dayhd"><span class="dno">Day ${i+1}・${d.d}（${d.w}）</span><h3>${d.name}</h3><p class="muted" style="margin:6px 0 0">${d.route}</p><div class="eat">今日必吃：${d.eat}</div>${d.map?`<div class="rhead" style="margin-top:12px">${routeMap(d.map,ROUTES[d.map])}</div><div class="rlist"><button type="button" class="rbtn" data-r="${d.map}">看每一區幾點到 ›</button></div>`:''}${(()=>{const rs=[...new Set(d.items.flatMap(x=>x[5]||[]))];return rs.length?`<div class="rlist">${rs.map(r=>`<button type="button" class="rbtn" data-r="${r}">路線地圖：${ROUTES[r].t}</button>`).join('')}</div>`:''})()}</div>
- ${d.tip?`<div class="dtip">${d.tip}</div>`:''}<ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt,ph,bus,tr,zn])=>`<li class="${m?'must':''}${tg.includes('pa')?' pa':''}${tg.includes('sb')?' q':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}${ph?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${ph}">📷 看拍照示範 ›</button></div>`:''}${zn?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${zn}">📍 看預留區位置 ›</button></div>`:''}${bus?`<div class="rbtns"><button type="button" class="rbtn" data-bus="${bus}">看飯店接駁車時刻 ›</button></div>`:''}${tr?`<div class="rbtns"><button type="button" class="rbtn" data-tr="${tr}">🚇 叫不到車？看大眾運輸 ›</button></div>`:''}</div></li>`).join('')}</ol>
+ ${d.tip?`<div class="dtip">${d.tip}</div>`:''}<ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt,ph,bus,tr,zn])=>`<li class="${m?'must':''}${tg.includes('pa')?' pa':''}${tg.includes('sb')?' q':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}${ph?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${ph}">📷 看拍照示範 ›</button></div>`:''}${zn?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${zn}">${PH[zn].z===2?'🗺️ 看巡遊路線':'📍 看預留區位置'} ›</button></div>`:''}${bus?`<div class="rbtns"><button type="button" class="rbtn" data-bus="${bus}">看飯店接駁車時刻 ›</button></div>`:''}${tr?`<div class="rbtns"><button type="button" class="rbtn" data-tr="${tr}">🚇 叫不到車？看大眾運輸 ›</button></div>`:''}</div></li>`).join('')}</ol>
  <details class="alt"${d.altOpen?' open':''}><summary>${d.altT||'備案'}</summary><ul>${d.alt.map(a=>`<li>${a}</li>`).join('')}</ul></details>`;
  if(anim&&!calm.matches){day.classList.remove('pop');void day.offsetWidth;day.classList.add('pop')}
  save('day',i);
@@ -795,7 +803,7 @@ const TODO=[
   ['card','台胞證有效、機票名字和證件一致','',''],
   ['pay','每人裝好支付寶或微信支付並綁卡','小店、叫車幾乎都要用',''],
   ['didi','至少兩個人裝好滴滴，出發前試叫一次','',''],
-  ['fast','迪士尼尊享卡 11 項套裝 A','已買好。雷鳴山漂流維修、童話專列 12:15 趕不上，問客服能不能換','']]],
+  ['fast','迪士尼尊享卡 11 項套裝 A','已買好。雷鳴山漂流維修、問客服能不能換；童話專列 12:15 首場趕不上','']]],
  ['出發前一週再確認',[
   ['post','郵政博物館 1/3 有沒有開','看「上海郵政」微信公眾號；沒開就拍外觀',''],
   ['pgx','Playground X 能不能上去、要不要付費','不行就用備案',''],
