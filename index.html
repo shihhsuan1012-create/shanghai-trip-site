@@ -427,7 +427,7 @@ $('#fl').innerHTML=FL.map(f=>`<article class="card ${f.cls}">
 </article>`).join('');
 
 /* ---------- 每日行程 ---------- */
-const T={car:['叫車','t-car'],car2:['兩台車','t-car'],van:['六座商務車','t-van'],walk:['步行','t-walk'],air:['飛機','t-air'],book:['要訂位','t-book'],ok:['已訂好','t-walk'],pa:['尊享卡・免排隊','t-pa'],sb:['要排隊・太久就跳過','t-sb'],sh:['表演','t-sh'],fd:['吃','t-fd'],bu:['買','t-bu'],ph:['拍照','t-ph'],op:['可捨','t-op']};
+const T={car:['叫車','t-car'],car2:['兩台車','t-car'],van:['六座商務車','t-van'],walk:['步行','t-walk'],metro:['地鐵','t-walk'],air:['飛機','t-air'],book:['要訂位','t-book'],ok:['已訂好','t-walk'],pa:['尊享卡・免排隊','t-pa'],sb:['要排隊・太久就跳過','t-sb'],sh:['表演','t-sh'],fd:['吃','t-fd'],bu:['買','t-bu'],ph:['拍照','t-ph'],op:['可捨','t-op']};
 const DAYS=[
  {d:'12/31',w:'四',name:'迪士尼跨年',map:'dis',route:'浦東機場 → 萬怡寄行李 → 米奇大街 → 明日世界 → 玩具總動員 → 夢幻世界 → 瘋狂動物城 → 奇想花園夜間秀 → 探險島 → 寶藏灣 → 夢幻世界（晶彩奇航）→ 萬怡',eat:'小熊維尼牛肉蘑菇三明治、手撕豬肉米奇手包、皮諾丘烤牛肉披薩、岩鹽焦糖華夫餅、瓜爪冰棍',
   tip:'<b>怎麼看：</b><span class="tag t-pa">尊享卡・免排隊</span> 照時間去就好。<span class="tag t-sb">要排隊</span> 先看 App 上的排隊時間，太久就跳過。<span class="tag t-op">可捨</span> 時間不夠先放掉。有 <b>📷 看拍照示範</b> 的可以點開看構圖，<b>📍 看預留區位置</b>、<b>🗺️ 看巡遊路線</b> 也可以點開。時間是估計值，排隊久就往後順延。',
@@ -476,7 +476,7 @@ const DAYS=[
   ['12:30','前往武康大樓','約 15 分鐘',['car2'],0,0,0,0,'wk'],
   ['12:50','武康大樓 → 武康路 → 安福路','下午光線好拍照',['walk'],0,['wk']],
   ['14:30','淮海中路由西往東逛，最後一站 TX淮海（muva.）','路很長，走累了中段叫車跳一段',['walk'],0,['hh'],0,0,'hh'],
-  ['16:50','從 TX淮海前往豫園','約 15～20 分鐘',['car2'],0,0,0,0,'yy'],
+  ['16:50','從 TX淮海搭 14 號線到豫園','從一大會址・黃陂南路站坐 2 站，含走路約 25～30 分鐘。16:50 要準時走',['metro'],0,0,0,0,'yy'],
   ['17:30','小吊梨湯晚餐（豫園店）','17:30 已訂好；吃完逛豫園再走去外灘',['ok'],0,['yy']],
   ['19:00','城隍廟、豫園商圈夜景','元旦人潮多',['walk']],
   ['20:15','沿中山東二路走外灘，看兩岸亮燈','豫園走到外灘約 15 分鐘；燈到 23:00，看完回逸扉',['walk'],1]],
@@ -502,8 +502,8 @@ const DAYS=[
   ['11:40','外白渡橋 → 原划船俱樂部 → 乍浦路橋 → 北蘇州路','',['walk']],
   ['12:15','上海郵政博物館','週日走天潼路 395 號入口；頂樓花園拍蘇州河。連假開放待確認',['walk'],1],
   ['13:00','叫車到人民廣場，逛南京東路往東走回外灘方向','約 10 分鐘車程。先排國際飯店蝴蝶酥，沿路買伴手禮；連假最後一天人很多',['car','walk'],0,['nj'],0,0,'rmg'],
-  ['15:00','鮮得來（福建中路店）吃排骨年糕','虹橋 T1 能吃的不多，先在市區吃飽',['walk']],
-  ['15:45','回逸扉取行李','',[]],
+  ['14:30','鮮得來（福建中路店）吃排骨年糕','虹橋 T1 能吃的不多，先在市區吃飽',['walk']],
+  ['15:10','走回逸扉取行李','約 20～25 分鐘，15:35 左右到。休息一下，16:00 前集合',['walk']],
   ['16:00','叫商務車到虹橋機場 T1','連假最後一天會塞，抓 60～75 分鐘',['van']],
   ['17:00','抵達虹橋 T1 報到','約 17:00～17:15',[]],
   ['19:40','起飛回家','',['air']]],
@@ -551,7 +551,7 @@ const ROUTES={
    ['大美術館 BigGallery','see',1,'藝術展覽'],
    ['哈爾濱食品廠','food',0,'老字號西點'],
    ['TX淮海・muva.','shop',1,'最後一站約 16:00。muva. 圓圓軟軟的復古包和包掛，約 ¥400～600，可能要排隊']],
-  tip:'16:50 從 TX淮海叫兩台車到豫園，17:30 小吊梨湯。'},
+  tip:'16:50 從 TX淮海搭 14 號線到豫園，17:30 小吊梨湯。'},
  yy:{t:'豫園吃晚餐 → 走去外灘',w:'1/1 17:30～21:00',c:'#F6D27A',a:'小吊梨湯（豫園店）',b:'外灘',d:'豫園走到外灘約 15 分鐘',
   how:'吃完逛豫園商城、九曲橋，再沿中山東二路往北走到外灘，看兩岸亮燈後回逸扉。',
   s:[['小吊梨湯（豫園店）','food',1,'17:30 已訂好'],
@@ -561,8 +561,8 @@ const ROUTES={
    ['南區老大房','food',0,'老字號糕點，可以買回飯店當宵夜'],
    ['外灘看兩岸亮燈','see',1,'燈到 23:00']],
   tip:'晚餐吃得飽，小吃挑一兩樣分著吃就好。'},
- nj:{t:'南京東路買伴手禮',w:'1/3 13:00～15:45',c:'#F2A497',a:'人民廣場（國際飯店）',b:'福建中路・鮮得來',d:'約 1.2 公里・逛約 2 小時',
-  how:'從郵政博物館叫車到人民廣場，先排國際飯店蝴蝶酥，再沿南京東路步行街一路往東逛。15:00 左右到福建中路吃鮮得來，15:45 回飯店拿行李。',
+ nj:{t:'南京東路買伴手禮',w:'1/3 13:00～15:35',c:'#F2A497',a:'人民廣場（國際飯店）',b:'福建中路・鮮得來',d:'約 1.2 公里・逛約 1 小時 20 分',
+  how:'從郵政博物館叫車到人民廣場，先排國際飯店蝴蝶酥，再沿南京東路步行街一路往東逛。14:30 到福建中路吃鮮得來，15:10 走回飯店拿行李。',
   s:[['國際飯店蝴蝶酥','food',1,'經典伴手禮，常大排隊，排太久就跳過'],
    ['POP MART 旗艦店','shop',0,'800 平方公尺的大店'],
    ['M&M\u2019s','shop',0,'二樓可以自己選巧克力豆'],
@@ -571,7 +571,7 @@ const ROUTES={
    ['冠生園','food',0,'大白兔奶糖和冰淇淋'],
    ['三麗鷗','shop',0,'有巨型 Hello Kitty，有上海限定'],
    ['大壺春生煎・菜菜小籠','food',0,'想先墊墊肚子可以吃'],
-   ['鮮得來（福建中路店）','food',1,'排骨年糕，15:00 這一餐'] ],
+   ['鮮得來（福建中路店）','food',1,'排骨年糕，14:30 這一餐'] ],
   tip:'提著戰利品直接走回飯店，16:00 出發去機場，不要再往後延。'},
  ljz:{t:'陸家嘴',w:'1/2 14:45～16:00',c:'#B9DAA5',a:'迪士尼上海旗艦店',b:'陸家嘴濱江',d:'一圈約 1.5 公里',
   how:'下車先逛迪士尼旗艦店，再上觀景天橋拍東方明珠和三件套，最後走到濱江。',
@@ -768,8 +768,8 @@ const TR={
 };
 const sheetOpen=()=>{sheet.hidden=false;document.body.classList.add('lock');$('#sclose').focus({preventScroll:true});$('.sbox').scrollTop=0};
 function openTr(k){const r=TR[k];if(!r)return;lastFocus=document.activeElement;
- sbody.innerHTML=`<p class="muted" style="margin:6px 0 0">叫不到車時的大眾運輸</p><h3 id="stitle" style="font-size:24px">${r.h}</h3>
- ${r.car?`<div class="trc"><div><b>原本叫車</b>${r.car}</div><div><b>改搭大眾運輸</b>${r.mt}<br><small>${r.diff}</small></div></div>`:''}
+ sbody.innerHTML=`<p class="muted" style="margin:6px 0 0">${k==='yy'?'搭地鐵，叫車當備案':'叫不到車時的大眾運輸'}</p><h3 id="stitle" style="font-size:24px">${r.h}</h3>
+ ${r.car?`<div class="trc"><div><b>${k==='yy'?'叫車（備案）':'原本叫車'}</b>${r.car}</div><div><b>${k==='yy'?'搭地鐵':'改搭大眾運輸'}</b>${r.mt}<br><small>${r.diff}</small></div></div>`:''}
  ${r.legs.map(l=>`${l.t?`<h4 class="trh">${l.t}</h4><p class="muted" style="margin:2px 0 0;font-size:14px">${l.c}</p>`:''}<ol class="trs">${l.s.map(x=>`<li>${x}</li>`).join('')}</ol>${l.n?`<p class="rtip">${l.n}</p>`:''}`).join('')}
  ${r.bus?`<div class="rbtns"><button type="button" class="rbtn" data-bus="${r.bus}">看飯店接駁車時刻 ›</button></div>`:''}
  <p class="how"><b>小提醒</b>市區叫車等 10 分鐘還沒人接就改搭地鐵。進站用支付寶或微信的「乘車碼」刷就好；時間含走路和轉車，出發當天用高德地圖「公交地鐵」再確認一次。</p>`;
@@ -784,7 +784,7 @@ function showDay(i,anim){
  tabs.querySelectorAll('.tab').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
  day.setAttribute('aria-labelledby','tab'+i);
  day.innerHTML=`<div class="dayhd"><span class="dno">Day ${i+1}・${d.d}（${d.w}）</span><h3>${d.name}</h3><p class="muted" style="margin:6px 0 0">${d.route}</p><div class="eat">今日必吃：${d.eat}</div>${d.map?`<div class="rhead" style="margin-top:12px">${routeMap(d.map,ROUTES[d.map])}</div><div class="rlist"><button type="button" class="rbtn" data-r="${d.map}">看每一區幾點到 ›</button></div>`:''}${(()=>{const rs=[...new Set(d.items.flatMap(x=>x[5]||[]))];return rs.length?`<div class="rlist">${rs.map(r=>`<button type="button" class="rbtn" data-r="${r}">路線地圖：${ROUTES[r].t}</button>`).join('')}</div>`:''})()}</div>
- ${d.tip?`<div class="dtip">${d.tip}</div>`:''}<ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt,ph,bus,tr,zn])=>`<li class="${m?'must':''}${tg.includes('pa')?' pa':''}${tg.includes('sb')?' q':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}${ph?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${ph}">📷 看拍照示範 ›</button></div>`:''}${zn?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${zn}">${PH[zn].z===2?'🗺️ 看巡遊路線':'📍 看預留區位置'} ›</button></div>`:''}${bus?`<div class="rbtns"><button type="button" class="rbtn" data-bus="${bus}">看飯店接駁車時刻 ›</button></div>`:''}${tr?`<div class="rbtns"><button type="button" class="rbtn" data-tr="${tr}">🚇 叫不到車？看大眾運輸 ›</button></div>`:''}</div></li>`).join('')}</ol>
+ ${d.tip?`<div class="dtip">${d.tip}</div>`:''}<ol class="tl">${d.items.map(([t,ti,nt,tg,m,rt,ph,bus,tr,zn])=>`<li class="${m?'must':''}${tg.includes('pa')?' pa':''}${tg.includes('sb')?' q':''}"><div class="tm">${t}</div><div class="bx"><div class="ti">${m?'<span class="badge">必去</span>':''}${ti}</div>${nt?`<div class="nt">${nt}</div>`:''}${tg.length?`<div class="tags">${tg.map(k=>`<span class="tag ${T[k][1]}">${T[k][0]}</span>`).join('')}</div>`:''}${rt?`<div class="rbtns">${rt.map(r=>`<button type="button" class="rbtn" data-r="${r}">看路線：${ROUTES[r].t} ›</button>`).join('')}</div>`:''}${ph?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${ph}">📷 看拍照示範 ›</button></div>`:''}${zn?`<div class="rbtns"><button type="button" class="rbtn pbtn" data-p="${zn}">${PH[zn].z===2?'🗺️ 看巡遊路線':'📍 看預留區位置'} ›</button></div>`:''}${bus?`<div class="rbtns"><button type="button" class="rbtn" data-bus="${bus}">看飯店接駁車時刻 ›</button></div>`:''}${tr?`<div class="rbtns"><button type="button" class="rbtn" data-tr="${tr}">${tr==='yy'?'🚇 看地鐵怎麼搭':'🚇 叫不到車？看大眾運輸'} ›</button></div>`:''}</div></li>`).join('')}</ol>
  <details class="alt"${d.altOpen?' open':''}><summary>${d.altT||'備案'}</summary><ul>${d.alt.map(a=>`<li>${a}</li>`).join('')}</ul></details>`;
  if(anim&&!calm.matches){day.classList.remove('pop');void day.offsetWidth;day.classList.add('pop')}
  save('day',i);
@@ -839,7 +839,7 @@ const hotelA=`<svg class="ic" viewBox="0 0 300 110" preserveAspectRatio="xMidYMi
 const hotelB=`<svg class="ic" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="110" fill="#FFF6DF"/><g class="float"><circle cx="250" cy="28" r="12" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/></g><g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"><rect x="0" y="86" width="300" height="24" fill="#A8D3E6"/><rect x="60" y="34" width="70" height="52" fill="#fff"/><path d="M80 34a15 13 0 0 1 30 0" fill="#F2A497"/><rect x="140" y="44" width="60" height="42" fill="#FFF0EC"/><path d="M136 44h68" fill="none"/></g><g fill="#3E3A39"><rect x="70" y="50" width="8" height="12" rx="4"/><rect x="91" y="50" width="8" height="12" rx="4"/><rect x="112" y="50" width="8" height="12" rx="4"/><rect x="150" y="56" width="8" height="10" rx="2"/><rect x="166" y="56" width="8" height="10" rx="2"/><rect x="182" y="56" width="8" height="10" rx="2"/></g><path d="M20 98q8-5 16 0t16 0M210 100q8-5 16 0t16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`;
 const STAY=[
  {pic:hotelA,name:'迪士尼附近萬怡酒店',copy:'上海迪士尼 萬怡酒店',kv:[['晚數','1 晚（12/31）'],['到達','12/31 中午先寄行李再入園'],['退房','1/1 09:00'],['怎麼去','浦東機場叫六座商務車，約 35 分鐘']],note:'跨年散場人多：先問飯店有沒有接駁車，或能不能走路回去。'},
- {pic:hotelB,name:'上海外灘逸扉酒店',copy:'上海外灘逸扉酒店',kv:[['晚數','2 晚（1/1、1/2）'],['到達','1/1 上午寄行李（問能不能先辦入住），晚上看完亮燈回來'],['退房','1/3 09:00，行李寄放到 15:45'],['怎麼去','萬怡叫六座商務車，約 50 分鐘']],note:'在外灘一帶，看完兩岸亮燈可以走路回飯店。'}
+ {pic:hotelB,name:'上海外灘逸扉酒店',copy:'上海外灘逸扉酒店',kv:[['晚數','2 晚（1/1、1/2）'],['到達','1/1 上午寄行李（問能不能先辦入住），晚上看完亮燈回來'],['退房','1/3 09:00，行李寄放到 15:35 左右'],['怎麼去','萬怡叫六座商務車，約 50 分鐘']],note:'在外灘一帶，看完兩岸亮燈可以走路回飯店。'}
 ];
 $('#stl').innerHTML=STAY.map(s=>`<article class="card">${s.pic}<h3>${s.name}</h3><dl class="kv">${s.kv.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="muted" style="margin:0 0 12px">${s.note}</p><button class="btn ghost" type="button" data-copy="${s.copy}">複製名字去地圖搜尋</button></article>`).join('');
 
